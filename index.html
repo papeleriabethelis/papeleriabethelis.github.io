@@ -2,808 +2,700 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Sistema de Inventario</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stockline · Sistema de Inventario</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
-  :root{
-    --paper:#eae7dc;
-    --surface:#faf9f5;
-    --ink:#20241f;
-    --ink-soft:#5c5f54;
-    --line:#d6d0bd;
-    --primary:#2f6b5e;
-    --primary-dark:#1f4a41;
-    --primary-tint:rgba(47,107,94,0.10);
-    --accent:#b8862b;
-    --accent-tint:rgba(184,134,43,0.14);
-    --danger:#a23b2e;
-    --danger-tint:rgba(162,59,46,0.10);
-    --success-tint:rgba(47,107,94,0.10);
-    --radius:10px;
-    --radius-sm:6px;
-    --font-display:'Space Grotesk', sans-serif;
-    --font-body:'Inter', sans-serif;
-    --font-mono:'IBM Plex Mono', monospace;
-    --shadow:0 1px 2px rgba(32,36,31,0.06), 0 8px 24px -12px rgba(32,36,31,0.18);
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
-  *{ box-sizing:border-box; }
-  html,body{ height:100%; }
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:var(--font-body);
-    font-size:15px;
-    line-height:1.5;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3{ font-family:var(--font-display); margin:0 0 4px; color:var(--ink); letter-spacing:-0.01em; }
-  h1{ font-size:28px; font-weight:700; }
-  h2{ font-size:20px; font-weight:600; margin-bottom:16px; }
-  h3{ font-size:15px; font-weight:600; margin-bottom:10px; }
-  p{ margin:0 0 8px; }
-  .muted{ color:var(--ink-soft); font-size:13.5px; }
-  .mono{ font-family:var(--font-mono); font-variant-numeric:tabular-nums; }
-  a{ color:var(--primary); }
-  button{ font-family:inherit; }
-  input, select{
-    font-family:var(--font-body);
-    font-size:14.5px;
-    color:var(--ink);
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:var(--radius-sm);
-    padding:9px 11px;
-    width:100%;
-    transition:border-color .15s ease, box-shadow .15s ease;
-  }
-  input:focus, select:focus, button:focus-visible{
-    outline:none;
-    border-color:var(--primary);
-    box-shadow:0 0 0 3px var(--primary-tint);
-  }
-  ::selection{ background:var(--accent-tint); }
 
-  /* Signature: barcode stripe */
-  .barcode{
-    height:26px;
-    border-radius:2px;
-    background:repeating-linear-gradient(90deg,
-      var(--ink) 0px, var(--ink) 2px,
-      transparent 2px, transparent 5px,
-      var(--ink) 5px, var(--ink) 6px,
-      transparent 6px, transparent 10px,
-      var(--ink) 10px, var(--ink) 13px,
-      transparent 13px, transparent 16px,
-      var(--ink) 16px, var(--ink) 17px,
-      transparent 17px, transparent 21px,
-      var(--ink) 21px, var(--ink) 24px,
-      transparent 24px, transparent 27px
-    );
-    opacity:0.9;
+  :root {
+    --bg: #10161D;
+    --surface: #1A222B;
+    --surface-2: #212B36;
+    --border: #2B3846;
+    --ink: #EDE7DA;
+    --ink-dim: #8B98A5;
+    --amber: #E8873A;
+    --amber-ink: #12181F;
+    --green: #6FA57A;
+    --red: #C1543C;
+    --font-display: 'Oswald', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --radius: 8px;
   }
-  .barcode-small{ height:14px; margin-bottom:18px; max-width:180px; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  #app { min-height: 100vh; display: flex; flex-direction: column; }
+  button, input, select { font-family: inherit; }
+  .mono { font-family: var(--font-mono); }
 
   /* Loading */
-  .loading-screen{
-    height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+  .loading-screen { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: var(--ink-dim); }
+  .loading-mark { font-size: 32px; color: var(--amber); animation: pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+
+  /* Auth */
+  .auth-screen {
+    flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(232,135,58,0.08), transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(111,165,122,0.06), transparent 40%);
   }
-  .loading-screen .barcode{ width:160px; }
-  .loading-screen p{ color:var(--ink-soft); font-family:var(--font-mono); font-size:13px; letter-spacing:.04em; text-transform:uppercase; }
-
-  /* Login */
-  .login-wrap{
-    min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+  .auth-card {
+    width: 100%; max-width: 380px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 32px 28px; animation: rise .4s ease;
   }
-  .login-card{
-    width:100%; max-width:400px; background:var(--surface); border-radius:var(--radius);
-    box-shadow:var(--shadow); overflow:hidden; border:1px solid var(--line);
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+  .brand-mark { font-size: 22px; color: var(--amber); }
+  .brand-name { font-family: var(--font-display); font-weight: 600; letter-spacing: 2px; font-size: 15px; }
+  .brand-sub { font-size: 11px; color: var(--ink-dim); letter-spacing: .5px; text-transform: uppercase; }
+
+  .auth-card h1 { font-family: var(--font-display); font-size: 18px; font-weight: 500; margin: 0 0 20px; color: var(--ink); }
+
+  .form { display: flex; flex-direction: column; gap: 14px; }
+  .form label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ink-dim); text-transform: uppercase; letter-spacing: .4px; }
+  .form input, .form select {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px;
+    padding: 10px 12px; color: var(--ink); font-size: 14px; text-transform: none; letter-spacing: normal;
   }
-  .login-card .barcode{ border-radius:0; }
-  .login-body{ padding:32px 28px 28px; }
-  .eyebrow{ text-transform:uppercase; letter-spacing:.12em; font-size:11.5px; font-weight:600; color:var(--accent); margin-bottom:6px; }
-  .login-body h1{ margin-bottom:6px; }
-  .sub{ color:var(--ink-soft); margin-bottom:20px; }
-  .login-footer{ margin-top:18px; font-size:12px; color:var(--ink-soft); border-top:1px solid var(--line); padding-top:14px; }
-
-  .hint{
-    background:var(--accent-tint); border:1px solid rgba(184,134,43,0.35); border-radius:var(--radius-sm);
-    padding:10px 12px; font-size:13px; margin-bottom:16px; color:#6b4d15;
+  .form input:focus-visible, .form select:focus-visible, button:focus-visible {
+    outline: 2px solid var(--amber); outline-offset: 1px;
   }
-  .hint code{ background:rgba(255,255,255,0.6); padding:1px 5px; border-radius:4px; font-family:var(--font-mono); }
+  .optional { text-transform: none; color: var(--ink-dim); font-size: 10px; }
 
-  .banner{
-    padding:10px 14px; border-radius:var(--radius-sm); font-size:13.5px; margin-bottom:16px; font-weight:500;
-  }
-  .banner-success{ background:var(--success-tint); color:var(--primary-dark); border:1px solid rgba(47,107,94,0.3); }
-  .banner-error{ background:var(--danger-tint); color:var(--danger); border:1px solid rgba(162,59,46,0.3); }
+  .btn { border: none; border-radius: 6px; padding: 10px 16px; font-size: 14px; font-weight: 600; cursor: pointer; transition: transform .12s ease, background .12s ease, border-color .12s ease, color .12s ease; }
+  .btn:active { transform: scale(.97); }
+  .btn-primary { background: var(--amber); color: var(--amber-ink); }
+  .btn-primary:hover { background: #f0955a; }
+  .btn-secondary { background: var(--surface-2); color: var(--ink); border: 1px solid var(--border); }
+  .btn-secondary:hover { border-color: var(--amber); }
+  .btn-ghost { background: transparent; color: var(--ink-dim); border: 1px solid var(--border); }
+  .btn-ghost:hover { color: var(--ink); border-color: var(--ink-dim); }
+  .btn-ghost.danger { color: var(--red); border-color: rgba(193,84,60,0.4); }
+  .btn-ghost.danger:hover { border-color: var(--red); }
+  .btn-block { width: 100%; margin-top: 4px; }
 
-  .field{ margin-bottom:14px; display:flex; flex-direction:column; gap:6px; }
-  .field label{ font-size:12.5px; font-weight:600; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.03em; }
-  .field-inline{ margin-bottom:0; min-width:220px; }
+  .error-msg { background: rgba(193,84,60,0.12); border: 1px solid rgba(193,84,60,0.4); color: #E8A08F; padding: 8px 12px; border-radius: 6px; font-size: 13px; }
+  .hint { margin-top: 18px; font-size: 11px; color: var(--ink-dim); text-align: center; }
+  .hint code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; color: var(--ink); }
 
-  .btn{
-    display:inline-flex; align-items:center; justify-content:center; gap:6px;
-    border-radius:var(--radius-sm); border:1px solid transparent; padding:9px 16px;
-    font-size:14px; font-weight:600; cursor:pointer; transition:filter .15s ease, background .15s ease, border-color .15s ease;
-  }
-  .btn:active{ filter:brightness(0.94); }
-  .btn-primary{ background:var(--primary); color:#fff; }
-  .btn-primary:hover{ background:var(--primary-dark); }
-  .btn-secondary{ background:var(--ink); color:#fff; }
-  .btn-secondary:hover{ filter:brightness(1.15); }
-  .btn-ghost{ background:transparent; color:var(--ink); border-color:var(--line); }
-  .btn-ghost:hover{ background:rgba(32,36,31,0.05); }
-  .btn-danger{ background:var(--danger); color:#fff; }
-  .btn-danger:hover{ filter:brightness(1.08); }
-  .btn-outline-danger{ background:transparent; color:var(--danger); border-color:rgba(162,59,46,0.4); }
-  .btn-outline-danger:hover{ background:var(--danger-tint); }
-  .btn-sm{ padding:6px 11px; font-size:12.5px; }
-  .btn-block{ width:100%; margin-top:4px; }
+  /* Topbar */
+  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; border-bottom: 1px solid var(--border); background: var(--surface); flex-wrap: wrap; gap: 12px; }
+  .brand-sm .brand-name { font-size: 14px; }
+  .user-chip { display: flex; align-items: center; gap: 12px; }
+  .user-info { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+  .user-name { font-size: 13px; font-weight: 600; }
+  .role-badge { font-family: var(--font-mono); font-size: 10px; letter-spacing: .5px; text-transform: uppercase; padding: 2px 8px; border-radius: 10px; }
+  .role-admin { background: rgba(232,135,58,0.15); color: var(--amber); }
+  .role-worker { background: rgba(111,165,122,0.15); color: var(--green); }
 
-  /* Dashboard layout */
-  .layout{ display:flex; min-height:100vh; }
-  .sidebar{
-    width:220px; flex-shrink:0; background:var(--ink); color:#eeece2; display:flex; flex-direction:column; padding:20px 0;
-  }
-  .brand{ display:flex; align-items:center; gap:10px; padding:0 20px 20px; border-bottom:1px solid rgba(255,255,255,0.1); margin-bottom:14px; }
-  .brand-mark{
-    width:32px; height:32px; border-radius:7px; background:var(--accent); color:var(--ink);
-    display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; font-size:13px;
-  }
-  .brand-name{ font-family:var(--font-display); font-weight:600; font-size:15px; letter-spacing:.01em; }
-  .nav{ display:flex; flex-direction:column; gap:2px; padding:0 12px; }
-  .nav-item{
-    text-align:left; background:transparent; border:none; color:rgba(238,236,226,0.72);
-    padding:10px 12px; border-radius:var(--radius-sm); font-size:14px; font-weight:500; cursor:pointer;
-    border-left:3px solid transparent; transition:background .15s ease, color .15s ease;
-  }
-  .nav-item:hover{ background:rgba(255,255,255,0.06); color:#fff; }
-  .nav-item.active{ background:rgba(184,134,43,0.18); color:#fff; border-left-color:var(--accent); font-weight:600; }
+  /* Main / tabs */
+  .main { flex: 1; padding: 24px; max-width: 960px; width: 100%; margin: 0 auto; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 24px; overflow-x: auto; }
+  .tab { background: none; border: none; color: var(--ink-dim); padding: 10px 16px; font-size: 13px; font-family: var(--font-display); letter-spacing: .5px; text-transform: uppercase; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .tab:hover { color: var(--ink); }
+  .tab.active { color: var(--amber); border-bottom-color: var(--amber); }
 
-  .main{ flex:1; min-width:0; display:flex; flex-direction:column; }
-  .topbar{
-    display:flex; align-items:center; justify-content:space-between; padding:16px 28px;
-    border-bottom:1px solid var(--line); background:var(--surface);
-  }
-  .topbar-user{ display:flex; align-items:center; gap:10px; }
-  .user-name{ font-weight:600; }
-  .pill{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; padding:4px 10px; border-radius:999px; }
-  .pill-admin{ background:var(--primary-tint); color:var(--primary-dark); }
-  .pill-worker{ background:var(--accent-tint); color:#7a5a1c; }
+  .panel-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+  .panel-header h2 { font-family: var(--font-display); font-weight: 500; margin: 0 0 4px; font-size: 20px; }
+  .muted { color: var(--ink-dim); font-size: 13px; margin: 0; }
 
-  .content{ padding:26px 28px 60px; animation:fadeIn .25s ease; }
-  @keyframes fadeIn{ from{ opacity:0; transform:translateY(4px);} to{ opacity:1; transform:translateY(0);} }
-  @media (prefers-reduced-motion: reduce){ .content{ animation:none; } }
+  .form-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 20px; }
+  .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 16px; }
+  .form-grid .form-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
 
-  .stat-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:14px; margin-bottom:24px; }
-  .stat-card{
-    background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--primary);
-    border-radius:var(--radius-sm); padding:14px 16px; box-shadow:var(--shadow);
-  }
-  .stat-danger{ border-left-color:var(--danger); }
-  .stat-accent{ border-left-color:var(--accent); }
-  .stat-ink{ border-left-color:var(--ink); }
-  .stat-label{ font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft); font-weight:600; margin-bottom:6px; }
-  .stat-value{ font-family:var(--font-mono); font-size:22px; font-weight:600; margin:0; }
+  /* Product tag / ticket motif */
+  .tag-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .product-tag { display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: border-color .15s ease, transform .15s ease; }
+  .product-tag:hover { border-color: var(--amber); transform: translateY(-2px); }
+  .product-tag__stub { width: 40px; flex-shrink: 0; background: var(--surface-2); border-right: 2px dashed var(--border); display: flex; align-items: center; justify-content: center; position: relative; }
+  .product-tag__stub::before, .product-tag__stub::after { content: ""; position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 1px solid var(--border); left: 50%; transform: translateX(-50%); }
+  .product-tag__stub::before { top: -5px; }
+  .product-tag__stub::after { bottom: -5px; }
+  .product-tag__sku { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-mono); font-size: 10px; letter-spacing: 1.5px; color: var(--ink-dim); }
+  .product-tag__body { flex: 1; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .product-tag__top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+  .product-tag__name { font-weight: 600; font-size: 14px; }
+  .product-tag__cat { font-size: 12px; color: var(--ink-dim); margin-top: 2px; }
+  .product-tag__meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .price { font-family: var(--font-mono); color: var(--ink); font-size: 13px; }
+  .stock { font-family: var(--font-mono); font-size: 12px; color: var(--ink-dim); }
+  .stock-low { color: var(--red); }
+  .stamp { display: inline-block; border: 2px solid var(--red); color: var(--red); padding: 1px 7px; border-radius: 4px; transform: rotate(-6deg); font-family: var(--font-display); text-transform: uppercase; letter-spacing: 1px; font-size: 10px; }
+  .stamp-sm { transform: rotate(-6deg) scale(.9); margin-left: 6px; }
 
-  .panel-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .icon-btn { background: none; border: 1px solid var(--border); color: var(--ink-dim); width: 26px; height: 26px; border-radius: 6px; cursor: pointer; line-height: 1; }
+  .icon-btn.danger:hover { color: var(--red); border-color: var(--red); }
 
-  .card{
-    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
-    padding:18px 20px; margin-bottom:18px; box-shadow:var(--shadow);
-  }
-  .card.narrow{ max-width:480px; }
+  /* Lists */
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .list-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; flex-wrap: wrap; }
+  .list-row__title { font-weight: 600; font-size: 13px; }
+  .list-row__sub { font-size: 12px; color: var(--ink-dim); margin-top: 2px; }
+  .stock-form { display: flex; gap: 8px; align-items: center; }
+  .stock-form input { width: 80px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; color: var(--ink); font-family: var(--font-mono); }
 
-  .form-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:14px; align-items:end; }
-  .form-grid .btn{ height:38px; }
+  /* Table */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+  .table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 600px; }
+  .table th, .table td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  .table th { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .5px; font-size: 11px; color: var(--ink-dim); background: var(--surface-2); }
+  .table tr:last-child td { border-bottom: none; }
 
-  .table{ width:100%; border-collapse:collapse; margin-top:4px; }
-  .table th{
-    text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft);
-    font-weight:600; padding:8px 10px; border-bottom:1px solid var(--line);
-  }
-  .table td{ padding:10px; border-bottom:1px solid var(--line); font-size:14px; vertical-align:middle; }
-  .table tr:last-child td{ border-bottom:none; }
-  .empty-cell{ color:var(--ink-soft); font-style:italic; padding:16px 10px; }
-  .danger-text{ color:var(--danger); font-weight:600; }
-  .tag-low{
-    font-family:var(--font-body); font-size:10px; font-weight:700; text-transform:uppercase; background:var(--danger-tint);
-    color:var(--danger); padding:2px 6px; border-radius:999px; margin-left:6px; letter-spacing:.03em;
-  }
+  .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: var(--ink-dim); }
+  .stat-value { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--amber); }
 
-  .confirm-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:4px 0; }
-  .confirm-actions{ display:flex; gap:8px; }
+  .empty-state { grid-column: 1 / -1; text-align: center; padding: 32px 16px; color: var(--ink-dim); font-size: 13px; border: 1px dashed var(--border); border-radius: var(--radius); }
 
-  .inline-update{ display:flex; gap:8px; align-items:center; }
-  .inline-update input{ width:80px; }
+  .flash { background: rgba(111,165,122,0.12); border: 1px solid rgba(111,165,122,0.4); color: #B7DABE; padding: 8px 12px; border-radius: 6px; font-size: 13px; margin-bottom: 14px; }
 
-  .table-toolbar{ display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:6px; }
-  .toolbar-total{ color:var(--ink-soft); font-size:14px; }
-  .toolbar-total strong{ color:var(--ink); font-family:var(--font-mono); }
+  .section-title { font-family: var(--font-display); font-weight: 500; font-size: 14px; text-transform: uppercase; letter-spacing: .5px; color: var(--ink-dim); margin: 24px 0 12px; }
 
-  @media (max-width: 860px){
-    .layout{ flex-direction:column; }
-    .sidebar{ width:100%; flex-direction:row; align-items:center; padding:12px 14px; gap:14px; overflow-x:auto; }
-    .brand{ border-bottom:none; margin-bottom:0; padding:0; flex-shrink:0; }
-    .nav{ flex-direction:row; padding:0; }
-    .nav-item{ white-space:nowrap; border-left:none; border-bottom:3px solid transparent; }
-    .nav-item.active{ border-left-color:transparent; border-bottom-color:var(--accent); }
-    .panel-grid{ grid-template-columns:1fr; }
-    .content{ padding:18px 16px 40px; }
-    .topbar{ padding:14px 16px; }
+  .sale-form { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 12px; }
+
+  @media (max-width: 640px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .main { padding: 16px; }
+    .topbar { padding: 12px 16px; }
+    .user-chip { width: 100%; justify-content: space-between; }
+    .user-info { align-items: flex-start; }
+    .tag-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 <div id="app"></div>
-
 <script>
-(function(){
-  "use strict";
+(function () {
+  const appRoot = document.getElementById('app');
+  const hasStorage = typeof window.storage !== 'undefined';
 
-  var LOW_STOCK_THRESHOLD = 5;
-
-  var ADMIN_TABS = [
-    { key:'resumen', label:'Resumen' },
-    { key:'productos', label:'Productos' },
-    { key:'trabajadores', label:'Trabajadores' },
-    { key:'ventas', label:'Ventas' },
-    { key:'cuenta', label:'Mi cuenta' }
-  ];
-  var WORKER_TABS = [
-    { key:'inventario', label:'Inventario' },
-    { key:'vender', label:'Reportar venta' },
-    { key:'historial', label:'Mis ventas' },
-    { key:'cuenta', label:'Mi cuenta' }
-  ];
-
-  var state = {
-    loading:true,
-    currentUser:null,
-    users:[],
-    products:[],
-    sales:[],
-    activeTab:null,
-    message:null,
-    pendingDeleteProduct:null,
-    pendingDeleteWorker:null,
-    salesFilterWorker:'all',
-    firstRun:false
+  let state = {
+    loading: true,
+    currentUser: null,
+    users: {},
+    products: {},
+    sales: [],
+    adminTab: 'inventario',
+    workerTab: 'inventario',
+    error: '',
+    formError: '',
+    flashMsg: '',
   };
 
-  var msgTimer = null;
-
-  /* ---------- utilities ---------- */
-  function esc(str){
-    return String(str === undefined || str === null ? '' : str).replace(/[&<>"']/g, function(c){
-      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
-    });
+  function esc(str) {
+    return String(str ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
-  function uid(prefix){
-    return prefix + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+  function fmtMoney(n) {
+    return '$' + Number(n || 0).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
-  function formatMoney(n){
-    return '$' + Number(n || 0).toFixed(2);
+  function fmtDate(ts) {
+    return new Date(ts).toLocaleString('es-ES', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
   }
-  function formatDate(iso){
-    try{
-      var d = new Date(iso);
-      return d.toLocaleString('es-ES', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
-    }catch(e){ return iso; }
+  function genSku(name) {
+    const initials = name.trim().split(/\s+/).slice(0, 2).map(w => (w[0] || '').toUpperCase()).join('');
+    return (initials || 'PR') + '-' + Math.floor(1000 + Math.random() * 9000);
   }
-  function setMessage(type, text){
-    state.message = { type:type, text:text };
-    clearTimeout(msgTimer);
-    msgTimer = setTimeout(function(){ state.message = null; render(); }, 4000);
+  function genId(prefix) {
+    return prefix + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   }
 
-  /* ---------- storage ---------- */
-  async function storageGet(key){
-    try{
-      var r = await window.storage.get(key, true);
-      return r ? r.value : null;
-    }catch(e){ return null; }
+  async function loadKey(key, fallback) {
+    if (!hasStorage) return fallback;
+    try {
+      const res = await window.storage.get(key, true);
+      if (!res || res.value === undefined) return fallback;
+      return JSON.parse(res.value);
+    } catch (e) {
+      return fallback;
+    }
   }
-  async function storageSet(key, value){
-    try{
-      var r = await window.storage.set(key, value, true);
-      return !!r;
-    }catch(e){ console.error('storage error', e); return false; }
-  }
-  async function loadAll(){
-    var results = await Promise.all([
-      storageGet('sysinv:users'),
-      storageGet('sysinv:products'),
-      storageGet('sysinv:sales')
-    ]);
-    state.users = results[0] ? JSON.parse(results[0]) : [];
-    state.products = results[1] ? JSON.parse(results[1]) : [];
-    state.sales = results[2] ? JSON.parse(results[2]) : [];
-    if(state.users.length === 0){
-      state.users = [{ username:'admin', password:'admin123', name:'Administrador', role:'admin' }];
-      await storageSet('sysinv:users', JSON.stringify(state.users));
-      state.firstRun = true;
+  async function saveKey(key, value) {
+    if (!hasStorage) return;
+    try {
+      await window.storage.set(key, JSON.stringify(value), true);
+    } catch (e) {
+      console.error('Error guardando', key, e);
     }
   }
 
-  /* ---------- render: shell ---------- */
-  function render(){
-    var app = document.getElementById('app');
-    if(state.loading){ app.innerHTML = renderLoading(); return; }
-    if(!state.currentUser){ app.innerHTML = renderLogin(); return; }
-    app.innerHTML = renderDashboard();
-  }
-
-  function renderLoading(){
-    return '<div class="loading-screen"><div class="barcode"></div><p>Cargando inventario…</p></div>';
-  }
-
-  function renderMessageBanner(msg){
-    return '<div class="banner banner-' + msg.type + '">' + esc(msg.text) + '</div>';
-  }
-
-  function renderLogin(){
-    var msg = state.message ? renderMessageBanner(state.message) : '';
-    var hint = state.firstRun
-      ? '<div class="hint"><strong>Primer acceso:</strong> se creó una cuenta de administrador automáticamente.<br>Usuario: <code>admin</code> · Contraseña: <code>admin123</code></div>'
-      : '';
-    return '' +
-    '<div class="login-wrap">' +
-      '<div class="login-card">' +
-        '<div class="barcode"></div>' +
-        '<div class="login-body">' +
-          '<p class="eyebrow">Control de existencias</p>' +
-          '<h1>Sistema de Inventario</h1>' +
-          '<p class="sub">Ingresa con tu usuario para continuar.</p>' +
-          msg + hint +
-          '<form id="login-form">' +
-            '<div class="field"><label for="login-username">Usuario</label>' +
-              '<input id="login-username" type="text" autocomplete="username" required /></div>' +
-            '<div class="field"><label for="login-password">Contraseña</label>' +
-              '<input id="login-password" type="password" autocomplete="current-password" required /></div>' +
-            '<button type="submit" class="btn btn-primary btn-block">Entrar</button>' +
-          '</form>' +
-          '<p class="login-footer">Los datos de este sistema (usuarios, productos y ventas) se guardan de forma compartida entre todas las personas que usen esta página.</p>' +
-        '</div>' +
-      '</div>' +
-    '</div>';
-  }
-
-  function renderDashboard(){
-    var role = state.currentUser.role;
-    var tabs = role === 'admin' ? ADMIN_TABS : WORKER_TABS;
-    return '' +
-    '<div class="layout">' +
-      renderSidebar(tabs) +
-      '<div class="main">' +
-        renderTopbar() +
-        '<div class="content">' +
-          (state.message ? renderMessageBanner(state.message) : '') +
-          renderTabContent() +
-        '</div>' +
-      '</div>' +
-    '</div>';
-  }
-
-  function renderSidebar(tabs){
-    var items = tabs.map(function(t){
-      var active = state.activeTab === t.key ? ' active' : '';
-      return '<button type="button" class="nav-item' + active + '" data-action="switch-tab" data-tab="' + t.key + '">' + esc(t.label) + '</button>';
-    }).join('');
-    return '' +
-    '<div class="sidebar">' +
-      '<div class="brand"><span class="brand-mark">IN</span><span class="brand-name">Inventario</span></div>' +
-      '<nav class="nav">' + items + '</nav>' +
-    '</div>';
-  }
-
-  function renderTopbar(){
-    var u = state.currentUser;
-    var pillClass = u.role === 'admin' ? 'pill-admin' : 'pill-worker';
-    var roleLabel = u.role === 'admin' ? 'Administrador' : 'Trabajador';
-    return '' +
-    '<div class="topbar">' +
-      '<div class="topbar-user"><span class="pill ' + pillClass + '">' + roleLabel + '</span><span class="user-name">' + esc(u.name) + '</span></div>' +
-      '<button type="button" class="btn btn-ghost" data-action="logout">Cerrar sesión</button>' +
-    '</div>';
-  }
-
-  function renderTabContent(){
-    var t = state.activeTab;
-    if(state.currentUser.role === 'admin'){
-      if(t === 'productos') return renderProductos();
-      if(t === 'trabajadores') return renderTrabajadores();
-      if(t === 'ventas') return renderVentasAdmin();
-      if(t === 'cuenta') return renderCuenta();
-      return renderResumen();
+  async function init() {
+    state.users = await loadKey('users', {});
+    state.products = await loadKey('products', {});
+    state.sales = await loadKey('sales', []);
+    if (Object.keys(state.users).length === 0) {
+      state.users = { admin: { password: 'admin123', name: 'Administrador', role: 'admin' } };
+      await saveKey('users', state.users);
     }
-    if(t === 'vender') return renderVenderWorker();
-    if(t === 'historial') return renderHistorialWorker();
-    if(t === 'cuenta') return renderCuenta();
-    return renderInventarioWorker();
-  }
-
-  /* ---------- admin: resumen ---------- */
-  function renderResumen(){
-    var totalProducts = state.products.length;
-    var totalUnits = state.products.reduce(function(s,p){ return s + Number(p.quantity); }, 0);
-    var totalValue = state.products.reduce(function(s,p){ return s + Number(p.quantity) * Number(p.price); }, 0);
-    var lowStock = state.products.filter(function(p){ return Number(p.quantity) < LOW_STOCK_THRESHOLD; });
-    var totalRevenue = state.sales.reduce(function(s,sale){ return s + Number(sale.total); }, 0);
-    var todayStr = new Date().toDateString();
-    var todaySales = state.sales.filter(function(s){ return new Date(s.date).toDateString() === todayStr; });
-    var todayRevenue = todaySales.reduce(function(s,sale){ return s + Number(sale.total); }, 0);
-
-    var cards = [
-      { label:'Productos distintos', value:totalProducts, accent:'primary' },
-      { label:'Unidades en stock', value:totalUnits, accent:'ink' },
-      { label:'Valor del inventario', value:formatMoney(totalValue), accent:'primary' },
-      { label:'Ingresos totales', value:formatMoney(totalRevenue), accent:'accent' },
-      { label:'Ventas de hoy', value:todaySales.length + ' · ' + formatMoney(todayRevenue), accent:'accent' },
-      { label:'Alertas de stock bajo', value:lowStock.length, accent: lowStock.length ? 'danger' : 'primary' }
-    ];
-    var statCards = cards.map(function(c){
-      return '<div class="stat-card stat-' + c.accent + '"><p class="stat-label">' + esc(c.label) + '</p><p class="stat-value">' + c.value + '</p></div>';
-    }).join('');
-
-    var lowStockRows = lowStock.length ? lowStock.map(function(p){
-      return '<tr><td>' + esc(p.name) + '</td><td>' + esc(p.category || 'General') + '</td><td class="mono danger-text">' + p.quantity + '</td></tr>';
-    }).join('') : '<tr><td colspan="3" class="empty-cell">No hay productos con stock bajo. Buen trabajo.</td></tr>';
-
-    var recentSales = state.sales.slice().sort(function(a,b){ return new Date(b.date) - new Date(a.date); }).slice(0,5);
-    var recentRows = recentSales.length ? recentSales.map(function(s){
-      return '<tr><td>' + formatDate(s.date) + '</td><td>' + esc(s.productName) + '</td><td class="mono">' + s.quantity + '</td><td class="mono">' + formatMoney(s.total) + '</td><td>' + esc(s.workerName) + '</td></tr>';
-    }).join('') : '<tr><td colspan="5" class="empty-cell">Todavía no se han registrado ventas.</td></tr>';
-
-    return '' +
-    '<div class="barcode barcode-small"></div>' +
-    '<h2>Resumen general</h2>' +
-    '<div class="stat-grid">' + statCards + '</div>' +
-    '<div class="panel-grid">' +
-      '<div class="card"><h3>Stock bajo <span class="muted">(menos de ' + LOW_STOCK_THRESHOLD + ' unidades)</span></h3>' +
-        '<table class="table"><thead><tr><th>Producto</th><th>Categoría</th><th>Cantidad</th></tr></thead><tbody>' + lowStockRows + '</tbody></table></div>' +
-      '<div class="card"><h3>Ventas recientes</h3>' +
-        '<table class="table"><thead><tr><th>Fecha</th><th>Producto</th><th>Cant.</th><th>Total</th><th>Vendedor</th></tr></thead><tbody>' + recentRows + '</tbody></table></div>' +
-    '</div>';
-  }
-
-  /* ---------- admin: productos ---------- */
-  function renderProductos(){
-    var rows = state.products.length ? state.products.map(function(p){
-      var low = Number(p.quantity) < LOW_STOCK_THRESHOLD;
-      if(state.pendingDeleteProduct === p.id){
-        return '<tr><td colspan="5"><div class="confirm-row"><span>¿Eliminar <strong>' + esc(p.name) + '</strong>? Esta acción no se puede deshacer.</span>' +
-          '<span class="confirm-actions">' +
-            '<button type="button" class="btn btn-danger btn-sm" data-action="confirm-delete-product" data-id="' + p.id + '">Sí, eliminar</button>' +
-            '<button type="button" class="btn btn-ghost btn-sm" data-action="cancel-delete-product">Cancelar</button>' +
-          '</span></div></td></tr>';
-      }
-      return '<tr><td>' + esc(p.name) + '</td><td>' + esc(p.category || 'General') + '</td><td class="mono">' + formatMoney(p.price) + '</td>' +
-        '<td class="mono' + (low ? ' danger-text' : '') + '">' + p.quantity + (low ? ' <span class="tag-low">bajo</span>' : '') + '</td>' +
-        '<td><button type="button" class="btn btn-outline-danger btn-sm" data-action="delete-product" data-id="' + p.id + '">Eliminar</button></td></tr>';
-    }).join('') : '<tr><td colspan="5" class="empty-cell">Aún no hay productos. Agrega el primero en el formulario.</td></tr>';
-
-    return '' +
-    '<h2>Productos</h2>' +
-    '<div class="card"><h3>Agregar producto</h3>' +
-      '<form id="add-product-form" class="form-grid">' +
-        '<div class="field"><label for="product-name">Nombre</label><input id="product-name" required maxlength="80" /></div>' +
-        '<div class="field"><label for="product-category">Categoría</label><input id="product-category" maxlength="40" placeholder="General" /></div>' +
-        '<div class="field"><label for="product-price">Precio</label><input id="product-price" type="number" min="0" step="0.01" required /></div>' +
-        '<div class="field"><label for="product-quantity">Cantidad inicial</label><input id="product-quantity" type="number" min="0" step="1" required /></div>' +
-        '<button type="submit" class="btn btn-primary">Agregar producto</button>' +
-      '</form>' +
-    '</div>' +
-    '<div class="card"><h3>Catálogo (' + state.products.length + ')</h3>' +
-      '<table class="table"><thead><tr><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Cantidad</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>' +
-    '</div>';
-  }
-
-  /* ---------- admin: trabajadores ---------- */
-  function renderTrabajadores(){
-    var workers = state.users.filter(function(u){ return u.role === 'worker'; });
-    var rows = workers.length ? workers.map(function(w){
-      if(state.pendingDeleteWorker === w.username){
-        return '<tr><td colspan="3"><div class="confirm-row"><span>¿Eliminar a <strong>' + esc(w.name) + '</strong> (usuario ' + esc(w.username) + ')?</span>' +
-          '<span class="confirm-actions">' +
-            '<button type="button" class="btn btn-danger btn-sm" data-action="confirm-delete-worker" data-id="' + esc(w.username) + '">Sí, eliminar</button>' +
-            '<button type="button" class="btn btn-ghost btn-sm" data-action="cancel-delete-worker">Cancelar</button>' +
-          '</span></div></td></tr>';
-      }
-      return '<tr><td>' + esc(w.name) + '</td><td class="mono">' + esc(w.username) + '</td>' +
-        '<td><button type="button" class="btn btn-outline-danger btn-sm" data-action="delete-worker" data-id="' + esc(w.username) + '">Eliminar</button></td></tr>';
-    }).join('') : '<tr><td colspan="3" class="empty-cell">Todavía no hay trabajadores registrados.</td></tr>';
-
-    return '' +
-    '<h2>Trabajadores</h2>' +
-    '<div class="card"><h3>Agregar trabajador</h3>' +
-      '<form id="add-worker-form" class="form-grid">' +
-        '<div class="field"><label for="worker-name">Nombre completo</label><input id="worker-name" required maxlength="60" /></div>' +
-        '<div class="field"><label for="worker-username">Usuario</label><input id="worker-username" required maxlength="30" /></div>' +
-        '<div class="field"><label for="worker-password">Contraseña</label><input id="worker-password" type="password" required minlength="4" /></div>' +
-        '<button type="submit" class="btn btn-primary">Agregar trabajador</button>' +
-      '</form>' +
-    '</div>' +
-    '<div class="card"><h3>Equipo (' + workers.length + ')</h3>' +
-      '<table class="table"><thead><tr><th>Nombre</th><th>Usuario</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>' +
-    '</div>';
-  }
-
-  /* ---------- admin: ventas ---------- */
-  function renderVentasAdmin(){
-    var workers = state.users.filter(function(u){ return u.role === 'worker'; });
-    var filter = state.salesFilterWorker || 'all';
-    var sales = state.sales.slice().sort(function(a,b){ return new Date(b.date) - new Date(a.date); });
-    if(filter !== 'all') sales = sales.filter(function(s){ return s.worker === filter; });
-    var total = sales.reduce(function(s,x){ return s + Number(x.total); }, 0);
-
-    var rows = sales.length ? sales.map(function(s){
-      return '<tr><td>' + formatDate(s.date) + '</td><td>' + esc(s.productName) + '</td><td class="mono">' + s.quantity + '</td>' +
-        '<td class="mono">' + formatMoney(s.unitPrice) + '</td><td class="mono">' + formatMoney(s.total) + '</td><td>' + esc(s.workerName) + '</td></tr>';
-    }).join('') : '<tr><td colspan="6" class="empty-cell">No hay ventas para este filtro.</td></tr>';
-
-    var options = '<option value="all">Todos los trabajadores</option>' + workers.map(function(w){
-      return '<option value="' + esc(w.username) + '"' + (filter === w.username ? ' selected' : '') + '>' + esc(w.name) + '</option>';
-    }).join('');
-
-    return '' +
-    '<h2>Ventas</h2>' +
-    '<div class="card">' +
-      '<div class="table-toolbar">' +
-        '<div class="field field-inline"><label for="sales-filter-worker">Filtrar por trabajador</label><select id="sales-filter-worker">' + options + '</select></div>' +
-        '<p class="toolbar-total">Total filtrado: <strong>' + formatMoney(total) + '</strong></p>' +
-      '</div>' +
-      '<table class="table"><thead><tr><th>Fecha</th><th>Producto</th><th>Cant.</th><th>Precio unit.</th><th>Total</th><th>Vendedor</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-    '</div>';
-  }
-
-  /* ---------- worker: inventario ---------- */
-  function renderInventarioWorker(){
-    var rows = state.products.length ? state.products.map(function(p){
-      var low = Number(p.quantity) < LOW_STOCK_THRESHOLD;
-      return '<tr><td>' + esc(p.name) + '</td><td>' + esc(p.category || 'General') + '</td>' +
-        '<td class="mono' + (low ? ' danger-text' : '') + '">' + p.quantity + (low ? ' <span class="tag-low">bajo</span>' : '') + '</td>' +
-        '<td><div class="inline-update"><input id="qty-' + p.id + '" type="number" min="0" step="1" value="' + p.quantity + '" />' +
-        '<button type="button" class="btn btn-secondary btn-sm" data-action="update-quantity" data-id="' + p.id + '">Actualizar</button></div></td></tr>';
-    }).join('') : '<tr><td colspan="4" class="empty-cell">El administrador todavía no ha agregado productos.</td></tr>';
-
-    return '' +
-    '<h2>Inventario</h2>' +
-    '<div class="card"><h3>Existencias actuales</h3>' +
-      '<p class="muted">Corrige la cantidad disponible de cada producto después de contar el stock físico.</p>' +
-      '<table class="table"><thead><tr><th>Producto</th><th>Categoría</th><th>Cantidad actual</th><th>Actualizar</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-    '</div>';
-  }
-
-  /* ---------- worker: reportar venta ---------- */
-  function renderVenderWorker(){
-    var available = state.products.filter(function(p){ return Number(p.quantity) > 0; });
-    var body;
-    if(available.length){
-      var options = available.map(function(p){
-        return '<option value="' + p.id + '">' + esc(p.name) + ' — ' + formatMoney(p.price) + ' (stock: ' + p.quantity + ')</option>';
-      }).join('');
-      body = '<form id="report-sale-form" class="form-grid">' +
-        '<div class="field"><label for="sale-product">Producto</label><select id="sale-product" required>' + options + '</select></div>' +
-        '<div class="field"><label for="sale-quantity">Cantidad vendida</label><input id="sale-quantity" type="number" min="1" step="1" required /></div>' +
-        '<button type="submit" class="btn btn-primary">Reportar venta</button>' +
-      '</form>';
-    } else {
-      body = '<p class="empty-cell">No hay productos con existencia disponible para vender.</p>';
-    }
-    return '<h2>Reportar venta</h2><div class="card">' + body + '</div>';
-  }
-
-  /* ---------- worker: historial ---------- */
-  function renderHistorialWorker(){
-    var mySales = state.sales.filter(function(s){ return s.worker === state.currentUser.username; })
-      .sort(function(a,b){ return new Date(b.date) - new Date(a.date); });
-    var total = mySales.reduce(function(s,x){ return s + Number(x.total); }, 0);
-    var rows = mySales.length ? mySales.map(function(s){
-      return '<tr><td>' + formatDate(s.date) + '</td><td>' + esc(s.productName) + '</td><td class="mono">' + s.quantity + '</td><td class="mono">' + formatMoney(s.total) + '</td></tr>';
-    }).join('') : '<tr><td colspan="4" class="empty-cell">Todavía no has reportado ventas.</td></tr>';
-
-    return '' +
-    '<h2>Mis ventas</h2>' +
-    '<div class="card"><p class="muted">Total vendido: <strong class="mono">' + formatMoney(total) + '</strong></p>' +
-      '<table class="table"><thead><tr><th>Fecha</th><th>Producto</th><th>Cant.</th><th>Total</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-    '</div>';
-  }
-
-  /* ---------- cuenta (ambos roles) ---------- */
-  function renderCuenta(){
-    var u = state.currentUser;
-    return '' +
-    '<h2>Mi cuenta</h2>' +
-    '<div class="card narrow">' +
-      '<h3>' + esc(u.name) + '</h3>' +
-      '<p class="muted">Usuario: <span class="mono">' + esc(u.username) + '</span> · Rol: ' + (u.role === 'admin' ? 'Administrador' : 'Trabajador') + '</p>' +
-      '<h3 style="margin-top:18px;">Cambiar contraseña</h3>' +
-      '<form id="change-password-form" class="form-grid">' +
-        '<div class="field"><label for="current-password">Contraseña actual</label><input id="current-password" type="password" required /></div>' +
-        '<div class="field"><label for="new-password">Nueva contraseña</label><input id="new-password" type="password" required minlength="4" /></div>' +
-        '<div class="field"><label for="confirm-password">Confirmar nueva contraseña</label><input id="confirm-password" type="password" required minlength="4" /></div>' +
-        '<button type="submit" class="btn btn-primary">Actualizar contraseña</button>' +
-      '</form>' +
-    '</div>';
-  }
-
-  /* ---------- actions ---------- */
-  async function doLogin(){
-    var username = document.getElementById('login-username').value.trim();
-    var password = document.getElementById('login-password').value;
-    var user = state.users.find(function(u){
-      return u.username.toLowerCase() === username.toLowerCase() && u.password === password;
-    });
-    if(!user){ setMessage('error', 'Usuario o contraseña incorrectos.'); return render(); }
-    state.currentUser = user;
-    state.activeTab = user.role === 'admin' ? 'resumen' : 'inventario';
-    state.message = null;
-    state.firstRun = false;
-    render();
-  }
-
-  function doLogout(){
-    state.currentUser = null;
-    state.activeTab = null;
-    state.message = null;
-    render();
-  }
-
-  function switchTab(tab){
-    state.activeTab = tab;
-    state.pendingDeleteProduct = null;
-    state.pendingDeleteWorker = null;
-    render();
-  }
-
-  async function addProduct(){
-    var name = document.getElementById('product-name').value.trim();
-    var category = document.getElementById('product-category').value.trim();
-    var price = parseFloat(document.getElementById('product-price').value);
-    var quantity = parseInt(document.getElementById('product-quantity').value, 10);
-    if(!name || isNaN(price) || price < 0 || isNaN(quantity) || quantity < 0){
-      setMessage('error', 'Revisa los datos del producto.'); return render();
-    }
-    var product = { id:uid('prod'), name:name, category:category || 'General', price:price, quantity:quantity };
-    state.products.push(product);
-    var ok = await storageSet('sysinv:products', JSON.stringify(state.products));
-    setMessage(ok ? 'success' : 'error', ok ? 'Producto "' + name + '" agregado.' : 'No se pudo guardar. Intenta de nuevo.');
-    render();
-  }
-
-  async function deleteProduct(id){
-    var product = state.products.find(function(p){ return p.id === id; });
-    state.products = state.products.filter(function(p){ return p.id !== id; });
-    state.pendingDeleteProduct = null;
-    var ok = await storageSet('sysinv:products', JSON.stringify(state.products));
-    setMessage(ok ? 'success' : 'error', ok ? 'Producto "' + (product ? product.name : '') + '" eliminado.' : 'No se pudo eliminar. Intenta de nuevo.');
-    render();
-  }
-
-  async function addWorker(){
-    var name = document.getElementById('worker-name').value.trim();
-    var username = document.getElementById('worker-username').value.trim();
-    var password = document.getElementById('worker-password').value;
-    if(!name || !username || password.length < 4){
-      setMessage('error', 'Revisa los datos del trabajador (contraseña mínima de 4 caracteres).'); return render();
-    }
-    if(state.users.some(function(u){ return u.username.toLowerCase() === username.toLowerCase(); })){
-      setMessage('error', 'Ese nombre de usuario ya existe.'); return render();
-    }
-    var worker = { username:username, password:password, name:name, role:'worker' };
-    state.users.push(worker);
-    var ok = await storageSet('sysinv:users', JSON.stringify(state.users));
-    setMessage(ok ? 'success' : 'error', ok ? 'Trabajador "' + name + '" agregado.' : 'No se pudo guardar. Intenta de nuevo.');
-    render();
-  }
-
-  async function deleteWorker(username){
-    var worker = state.users.find(function(u){ return u.username === username; });
-    state.users = state.users.filter(function(u){ return u.username !== username; });
-    state.pendingDeleteWorker = null;
-    var ok = await storageSet('sysinv:users', JSON.stringify(state.users));
-    setMessage(ok ? 'success' : 'error', ok ? 'Trabajador "' + (worker ? worker.name : '') + '" eliminado.' : 'No se pudo eliminar. Intenta de nuevo.');
-    render();
-  }
-
-  async function updateQuantity(id){
-    var input = document.getElementById('qty-' + id);
-    var value = parseInt(input.value, 10);
-    if(isNaN(value) || value < 0){ setMessage('error', 'Ingresa una cantidad válida.'); return render(); }
-    var product = state.products.find(function(p){ return p.id === id; });
-    if(!product) return;
-    product.quantity = value;
-    var ok = await storageSet('sysinv:products', JSON.stringify(state.products));
-    setMessage(ok ? 'success' : 'error', ok ? 'Existencia de "' + product.name + '" actualizada a ' + value + '.' : 'No se pudo actualizar. Intenta de nuevo.');
-    render();
-  }
-
-  async function reportSale(){
-    var productId = document.getElementById('sale-product').value;
-    var quantity = parseInt(document.getElementById('sale-quantity').value, 10);
-    var product = state.products.find(function(p){ return p.id === productId; });
-    if(!product || isNaN(quantity) || quantity <= 0){ setMessage('error', 'Selecciona un producto y una cantidad válida.'); return render(); }
-    if(quantity > product.quantity){ setMessage('error', 'Solo hay ' + product.quantity + ' unidades disponibles de "' + product.name + '".'); return render(); }
-    product.quantity -= quantity;
-    var sale = {
-      id:uid('sale'), productId:product.id, productName:product.name, quantity:quantity,
-      unitPrice:product.price, total:product.price * quantity,
-      worker:state.currentUser.username, workerName:state.currentUser.name, date:new Date().toISOString()
-    };
-    state.sales.push(sale);
-    var results = await Promise.all([
-      storageSet('sysinv:products', JSON.stringify(state.products)),
-      storageSet('sysinv:sales', JSON.stringify(state.sales))
-    ]);
-    var ok = results[0] && results[1];
-    setMessage(ok ? 'success' : 'error', ok ? 'Venta registrada: ' + quantity + ' x "' + product.name + '".' : 'No se pudo registrar la venta. Intenta de nuevo.');
-    render();
-  }
-
-  async function changePassword(){
-    var current = document.getElementById('current-password').value;
-    var next = document.getElementById('new-password').value;
-    var confirm = document.getElementById('confirm-password').value;
-    if(current !== state.currentUser.password){ setMessage('error', 'La contraseña actual no es correcta.'); return render(); }
-    if(next.length < 4){ setMessage('error', 'La nueva contraseña debe tener al menos 4 caracteres.'); return render(); }
-    if(next !== confirm){ setMessage('error', 'Las contraseñas nuevas no coinciden.'); return render(); }
-    var user = state.users.find(function(u){ return u.username === state.currentUser.username; });
-    user.password = next;
-    state.currentUser = user;
-    var ok = await storageSet('sysinv:users', JSON.stringify(state.users));
-    setMessage(ok ? 'success' : 'error', ok ? 'Contraseña actualizada.' : 'No se pudo actualizar. Intenta de nuevo.');
-    render();
-  }
-
-  /* ---------- events ---------- */
-  function handleSubmit(e){
-    e.preventDefault();
-    var id = e.target.id;
-    if(id === 'login-form') return doLogin();
-    if(id === 'add-product-form') return addProduct();
-    if(id === 'add-worker-form') return addWorker();
-    if(id === 'report-sale-form') return reportSale();
-    if(id === 'change-password-form') return changePassword();
-  }
-
-  function handleClick(e){
-    var el = e.target.closest('[data-action]');
-    if(!el) return;
-    var action = el.dataset.action;
-    var id = el.dataset.id;
-    if(action === 'switch-tab') return switchTab(el.dataset.tab);
-    if(action === 'logout') return doLogout();
-    if(action === 'delete-product'){ state.pendingDeleteProduct = id; return render(); }
-    if(action === 'cancel-delete-product'){ state.pendingDeleteProduct = null; return render(); }
-    if(action === 'confirm-delete-product') return deleteProduct(id);
-    if(action === 'delete-worker'){ state.pendingDeleteWorker = id; return render(); }
-    if(action === 'cancel-delete-worker'){ state.pendingDeleteWorker = null; return render(); }
-    if(action === 'confirm-delete-worker') return deleteWorker(id);
-    if(action === 'update-quantity') return updateQuantity(id);
-  }
-
-  function handleChange(e){
-    if(e.target.id === 'sales-filter-worker'){
-      state.salesFilterWorker = e.target.value;
-      render();
-    }
-  }
-
-  /* ---------- init ---------- */
-  async function init(){
-    var app = document.getElementById('app');
-    app.addEventListener('submit', handleSubmit);
-    app.addEventListener('click', handleClick);
-    app.addEventListener('change', handleChange);
-    render();
-    await loadAll();
     state.loading = false;
     render();
+  }
+
+  function logout() {
+    state.currentUser = null;
+    state.error = '';
+    state.formError = '';
+    state.adminTab = 'inventario';
+    state.workerTab = 'inventario';
+    render();
+  }
+
+  function flash(msg) {
+    state.flashMsg = msg;
+    render();
+    clearTimeout(window.__flashTimer);
+    window.__flashTimer = setTimeout(() => { state.flashMsg = ''; render(); }, 2000);
+  }
+
+  function render() {
+    if (state.loading) { appRoot.innerHTML = renderLoading(); return; }
+    if (!state.currentUser) { appRoot.innerHTML = renderLogin(); attachLoginListeners(); return; }
+    if (state.currentUser.role === 'admin') { appRoot.innerHTML = renderAdminShell(); attachAdminListeners(); return; }
+    appRoot.innerHTML = renderWorkerShell(); attachWorkerListeners();
+  }
+
+  function renderLoading() {
+    return `<div class="loading-screen"><div class="loading-mark">&#9670;</div><p>Cargando inventario…</p></div>`;
+  }
+
+  /* ---------- LOGIN ---------- */
+  function renderLogin() {
+    const onlyDefaultAdmin = Object.keys(state.users).length === 1 && state.users.admin;
+    return `
+    <div class="auth-screen">
+      <div class="auth-card">
+        <div class="brand">
+          <span class="brand-mark">&#9670;</span>
+          <div>
+            <div class="brand-name">STOCKLINE</div>
+            <div class="brand-sub">Control de inventario</div>
+          </div>
+        </div>
+        <h1>Identificate para continuar</h1>
+        <form id="login-form" class="form">
+          <label>Usuario
+            <input type="text" name="username" autocomplete="username" required />
+          </label>
+          <label>Contraseña
+            <input type="password" name="password" autocomplete="current-password" required />
+          </label>
+          ${state.error ? `<div class="error-msg">${esc(state.error)}</div>` : ''}
+          <button type="submit" class="btn btn-primary btn-block">Ingresar</button>
+        </form>
+        ${onlyDefaultAdmin ? `<p class="hint">Primer ingreso · usuario <code>admin</code> · contraseña <code>admin123</code></p>` : ''}
+      </div>
+    </div>`;
+  }
+  function attachLoginListeners() {
+    const form = document.getElementById('login-form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const username = fd.get('username').trim();
+      const password = fd.get('password');
+      const user = state.users[username];
+      if (!user || user.password !== password) {
+        state.error = 'Usuario o contraseña incorrectos.';
+        render();
+        return;
+      }
+      state.error = '';
+      state.currentUser = { username, name: user.name, role: user.role };
+      render();
+    });
+  }
+
+  /* ---------- TOPBAR ---------- */
+  function renderTopbar() {
+    return `
+    <header class="topbar">
+      <div class="brand brand-sm">
+        <span class="brand-mark">&#9670;</span>
+        <span class="brand-name">STOCKLINE</span>
+      </div>
+      <div class="user-chip">
+        <div class="user-info">
+          <span class="user-name">${esc(state.currentUser.name)}</span>
+          <span class="role-badge role-${state.currentUser.role}">${state.currentUser.role === 'admin' ? 'Administrador' : 'Operario'}</span>
+        </div>
+        <button class="btn btn-ghost" id="logout-btn">Salir</button>
+      </div>
+    </header>`;
+  }
+
+  /* ---------- ADMIN ---------- */
+  function renderAdminShell() {
+    return `
+    ${renderTopbar()}
+    <main class="main">
+      <nav class="tabs">
+        <button class="tab ${state.adminTab === 'inventario' ? 'active' : ''}" data-tab="inventario">Inventario</button>
+        <button class="tab ${state.adminTab === 'equipo' ? 'active' : ''}" data-tab="equipo">Equipo</button>
+        <button class="tab ${state.adminTab === 'ventas' ? 'active' : ''}" data-tab="ventas">Ventas</button>
+      </nav>
+      <section class="tab-content">
+        ${state.adminTab === 'inventario' ? renderAdminInventario() : ''}
+        ${state.adminTab === 'equipo' ? renderAdminEquipo() : ''}
+        ${state.adminTab === 'ventas' ? renderAdminVentas() : ''}
+      </section>
+    </main>`;
+  }
+  function attachAdminListeners() {
+    document.getElementById('logout-btn').addEventListener('click', logout);
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => { state.adminTab = btn.dataset.tab; state.formError = ''; render(); });
+    });
+    if (state.adminTab === 'inventario') attachAdminInventarioListeners();
+    if (state.adminTab === 'equipo') attachAdminEquipoListeners();
+  }
+
+  function renderAdminInventario() {
+    const products = Object.values(state.products).sort((a, b) => a.name.localeCompare(b.name));
+    return `
+    <div class="panel-header">
+      <div>
+        <h2>Productos</h2>
+        <p class="muted">${products.length} producto${products.length === 1 ? '' : 's'} en catálogo</p>
+      </div>
+      <button class="btn btn-primary" id="toggle-add-product">+ Nuevo producto</button>
+    </div>
+    <div class="form-panel" id="add-product-panel" hidden>
+      <form id="add-product-form" class="form form-grid">
+        <label>Nombre
+          <input type="text" name="name" required placeholder="Ej. Cuaderno rayado" />
+        </label>
+        <label>Categoría
+          <input type="text" name="category" placeholder="Ej. Papelería" />
+        </label>
+        <label>SKU <span class="optional">(opcional)</span>
+          <input type="text" name="sku" placeholder="Se genera automático" />
+        </label>
+        <label>Precio
+          <input type="number" name="price" min="0" step="0.01" required placeholder="0.00" />
+        </label>
+        <label>Existencia inicial
+          <input type="number" name="stock" min="0" step="1" required placeholder="0" />
+        </label>
+        <label>Stock mínimo <span class="optional">(para alertas)</span>
+          <input type="number" name="minStock" min="0" step="1" placeholder="5" />
+        </label>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" id="cancel-add-product">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar producto</button>
+        </div>
+      </form>
+    </div>
+    <div class="tag-grid">
+      ${products.length === 0 ? `<div class="empty-state">Todavía no cargaste productos. Usá "+ Nuevo producto" para agregar el primero.</div>` : products.map(renderProductTag).join('')}
+    </div>`;
+  }
+  function renderProductTag(p) {
+    const low = p.stock <= (p.minStock ?? 0);
+    return `
+    <div class="product-tag">
+      <div class="product-tag__stub"><span class="product-tag__sku">${esc(p.sku)}</span></div>
+      <div class="product-tag__body">
+        <div class="product-tag__top">
+          <div>
+            <div class="product-tag__name">${esc(p.name)}</div>
+            <div class="product-tag__cat">${esc(p.category || 'Sin categoría')}</div>
+          </div>
+          <button class="icon-btn danger" data-action="delete-product" data-id="${p.id}" title="Eliminar producto" aria-label="Eliminar producto">&#10005;</button>
+        </div>
+        <div class="product-tag__meta">
+          <span class="price">${fmtMoney(p.price)}</span>
+          <span class="stock ${low ? 'stock-low' : ''}">${p.stock} en stock</span>
+          ${low ? `<span class="stamp">Bajo stock</span>` : ''}
+        </div>
+      </div>
+    </div>`;
+  }
+  function attachAdminInventarioListeners() {
+    const toggleBtn = document.getElementById('toggle-add-product');
+    const panel = document.getElementById('add-product-panel');
+    toggleBtn.addEventListener('click', () => { panel.hidden = !panel.hidden; });
+    document.getElementById('cancel-add-product')?.addEventListener('click', () => { panel.hidden = true; });
+    document.getElementById('add-product-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const name = fd.get('name').trim();
+      if (!name) return;
+      const id = genId('p');
+      const sku = fd.get('sku').trim() || genSku(name);
+      state.products[id] = {
+        id, name,
+        category: fd.get('category').trim(),
+        sku,
+        price: parseFloat(fd.get('price')) || 0,
+        stock: parseInt(fd.get('stock'), 10) || 0,
+        minStock: fd.get('minStock') ? parseInt(fd.get('minStock'), 10) : 5,
+        createdAt: Date.now(),
+      };
+      await saveKey('products', state.products);
+      render();
+    });
+    document.querySelectorAll('[data-action="delete-product"]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const id = btn.dataset.id;
+        const p = state.products[id];
+        if (!confirm(`¿Eliminar "${p.name}" del catálogo? Esta acción no se puede deshacer.`)) return;
+        delete state.products[id];
+        await saveKey('products', state.products);
+        render();
+      });
+    });
+  }
+
+  function renderAdminEquipo() {
+    const workers = Object.entries(state.users).filter(([, d]) => d.role === 'worker');
+    return `
+    <div class="panel-header">
+      <div>
+        <h2>Equipo</h2>
+        <p class="muted">${workers.length} trabajador${workers.length === 1 ? '' : 'es'} con acceso</p>
+      </div>
+      <button class="btn btn-primary" id="toggle-add-worker">+ Nuevo trabajador</button>
+    </div>
+    <div class="form-panel" id="add-worker-panel" hidden>
+      <form id="add-worker-form" class="form form-grid">
+        <label>Nombre completo
+          <input type="text" name="name" required placeholder="Ej. Jordana Pérez" />
+        </label>
+        <label>Usuario
+          <input type="text" name="username" required placeholder="ej. jperez" />
+        </label>
+        <label>Contraseña
+          <input type="password" name="password" required minlength="4" placeholder="Mínimo 4 caracteres" />
+        </label>
+        ${state.formError ? `<div class="error-msg">${esc(state.formError)}</div>` : ''}
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" id="cancel-add-worker">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Agregar trabajador</button>
+        </div>
+      </form>
+    </div>
+    <div class="list">
+      ${workers.length === 0 ? `<div class="empty-state">Todavía no agregaste trabajadores. Ellos podrán actualizar existencias y registrar ventas.</div>` : workers.map(([username, u]) => `
+        <div class="list-row">
+          <div>
+            <div class="list-row__title">${esc(u.name)}</div>
+            <div class="list-row__sub">usuario: ${esc(username)}</div>
+          </div>
+          <button class="btn btn-ghost danger" data-action="remove-worker" data-username="${esc(username)}">Quitar acceso</button>
+        </div>
+      `).join('')}
+    </div>`;
+  }
+  function attachAdminEquipoListeners() {
+    const toggleBtn = document.getElementById('toggle-add-worker');
+    const panel = document.getElementById('add-worker-panel');
+    toggleBtn.addEventListener('click', () => { panel.hidden = !panel.hidden; });
+    document.getElementById('cancel-add-worker')?.addEventListener('click', () => { panel.hidden = true; state.formError = ''; render(); });
+    document.getElementById('add-worker-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const username = fd.get('username').trim();
+      const name = fd.get('name').trim();
+      const password = fd.get('password');
+      if (!username || !name || !password) return;
+      if (state.users[username]) {
+        state.formError = 'Ese nombre de usuario ya existe. Elegí otro.';
+        render();
+        return;
+      }
+      state.formError = '';
+      state.users[username] = { name, password, role: 'worker' };
+      await saveKey('users', state.users);
+      render();
+    });
+    document.querySelectorAll('[data-action="remove-worker"]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const username = btn.dataset.username;
+        if (!confirm(`¿Quitar el acceso de ${username}?`)) return;
+        delete state.users[username];
+        await saveKey('users', state.users);
+        render();
+      });
+    });
+  }
+
+  function renderAdminVentas() {
+    const sales = [...state.sales].sort((a, b) => b.date - a.date);
+    const totalRevenue = sales.reduce((s, x) => s + x.total, 0);
+    const todayStr = new Date().toDateString();
+    const todayRevenue = sales.filter(s => new Date(s.date).toDateString() === todayStr).reduce((s, x) => s + x.total, 0);
+    return `
+    <div class="stat-row">
+      <div class="stat-card"><span class="stat-label">Ventas registradas</span><span class="stat-value">${sales.length}</span></div>
+      <div class="stat-card"><span class="stat-label">Ingresos totales</span><span class="stat-value">${fmtMoney(totalRevenue)}</span></div>
+      <div class="stat-card"><span class="stat-label">Ingresos de hoy</span><span class="stat-value">${fmtMoney(todayRevenue)}</span></div>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Fecha</th><th>Producto</th><th>Cant.</th><th>Precio</th><th>Total</th><th>Registrado por</th></tr></thead>
+        <tbody>
+          ${sales.length === 0 ? `<tr><td colspan="6" class="empty-state">Todavía no hay ventas registradas.</td></tr>` :
+            sales.map(s => `<tr>
+              <td>${fmtDate(s.date)}</td>
+              <td>${esc(s.productName)}</td>
+              <td class="mono">${s.qty}</td>
+              <td class="mono">${fmtMoney(s.unitPrice)}</td>
+              <td class="mono">${fmtMoney(s.total)}</td>
+              <td>${esc(s.workerName)}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+  }
+
+  /* ---------- WORKER ---------- */
+  function renderWorkerShell() {
+    return `
+    ${renderTopbar()}
+    <main class="main">
+      <nav class="tabs">
+        <button class="tab ${state.workerTab === 'inventario' ? 'active' : ''}" data-tab="inventario">Inventario</button>
+        <button class="tab ${state.workerTab === 'venta' ? 'active' : ''}" data-tab="venta">Registrar venta</button>
+      </nav>
+      <section class="tab-content">
+        ${state.workerTab === 'inventario' ? renderWorkerInventario() : ''}
+        ${state.workerTab === 'venta' ? renderWorkerVenta() : ''}
+      </section>
+    </main>`;
+  }
+  function attachWorkerListeners() {
+    document.getElementById('logout-btn').addEventListener('click', logout);
+    document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => { state.workerTab = btn.dataset.tab; state.formError = ''; render(); }));
+    if (state.workerTab === 'inventario') attachWorkerInventarioListeners();
+    if (state.workerTab === 'venta') attachWorkerVentaListeners();
+  }
+
+  function renderWorkerInventario() {
+    const products = Object.values(state.products).sort((a, b) => a.name.localeCompare(b.name));
+    return `
+    <div class="panel-header">
+      <div>
+        <h2>Existencias</h2>
+        <p class="muted">Actualizá la cantidad real que hay en el estante.</p>
+      </div>
+    </div>
+    ${state.flashMsg ? `<div class="flash">${esc(state.flashMsg)}</div>` : ''}
+    <div class="list">
+    ${products.length === 0 ? `<div class="empty-state">Todavía no hay productos cargados por un administrador.</div>` :
+      products.map(p => {
+        const low = p.stock <= (p.minStock ?? 0);
+        return `
+        <div class="list-row stock-row">
+          <div>
+            <div class="list-row__title">${esc(p.name)} ${low ? '<span class="stamp stamp-sm">Bajo stock</span>' : ''}</div>
+            <div class="list-row__sub mono">${esc(p.sku)} · ${esc(p.category || 'Sin categoría')}</div>
+          </div>
+          <form class="stock-form" data-id="${p.id}">
+            <input type="number" min="0" step="1" name="stock" value="${p.stock}" />
+            <button type="submit" class="btn btn-secondary">Guardar</button>
+          </form>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }
+  function attachWorkerInventarioListeners() {
+    document.querySelectorAll('.stock-form').forEach(form => {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = form.dataset.id;
+        const val = parseInt(new FormData(form).get('stock'), 10);
+        if (isNaN(val) || val < 0) return;
+        state.products[id].stock = val;
+        await saveKey('products', state.products);
+        flash('Existencia actualizada ✓');
+      });
+    });
+  }
+
+  function renderWorkerVenta() {
+    const products = Object.values(state.products).sort((a, b) => a.name.localeCompare(b.name));
+    const todayStr = new Date().toDateString();
+    const mySalesToday = state.sales
+      .filter(s => s.worker === state.currentUser.username && new Date(s.date).toDateString() === todayStr)
+      .sort((a, b) => b.date - a.date);
+    const myTotalToday = mySalesToday.reduce((s, x) => s + x.total, 0);
+    return `
+    <div class="panel-header">
+      <div>
+        <h2>Registrar venta</h2>
+        <p class="muted">Elegí el producto y la cantidad vendida.</p>
+      </div>
+    </div>
+    ${state.flashMsg ? `<div class="flash">${esc(state.flashMsg)}</div>` : ''}
+    <form id="sale-form" class="form form-grid sale-form">
+      <label>Producto
+        <select name="productId" required>
+          <option value="" disabled selected>Seleccioná un producto</option>
+          ${products.map(p => `<option value="${p.id}" ${p.stock <= 0 ? 'disabled' : ''}>${esc(p.name)} — ${p.stock} disp.</option>`).join('')}
+        </select>
+      </label>
+      <label>Cantidad vendida
+        <input type="number" name="qty" min="1" step="1" required />
+      </label>
+      ${state.formError ? `<div class="error-msg">${esc(state.formError)}</div>` : ''}
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Registrar venta</button>
+      </div>
+    </form>
+    <h3 class="section-title">Mis ventas de hoy · <span class="mono">${fmtMoney(myTotalToday)}</span></h3>
+    <div class="list">
+      ${mySalesToday.length === 0 ? `<div class="empty-state">Todavía no registraste ventas hoy.</div>` :
+        mySalesToday.map(s => `
+        <div class="list-row">
+          <div>
+            <div class="list-row__title">${esc(s.productName)}</div>
+            <div class="list-row__sub">${fmtDate(s.date)}</div>
+          </div>
+          <div class="mono">${s.qty} × ${fmtMoney(s.unitPrice)} = ${fmtMoney(s.total)}</div>
+        </div>`).join('')}
+    </div>`;
+  }
+  function attachWorkerVentaListeners() {
+    document.getElementById('sale-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const productId = fd.get('productId');
+      const qty = parseInt(fd.get('qty'), 10);
+      const product = state.products[productId];
+      if (!product) { state.formError = 'Seleccioná un producto válido.'; render(); return; }
+      if (!qty || qty <= 0) { state.formError = 'Ingresá una cantidad válida.'; render(); return; }
+      if (qty > product.stock) { state.formError = `Solo hay ${product.stock} unidades disponibles.`; render(); return; }
+      state.formError = '';
+      product.stock -= qty;
+      const sale = {
+        id: genId('s'),
+        productId, productName: product.name,
+        qty, unitPrice: product.price, total: qty * product.price,
+        worker: state.currentUser.username, workerName: state.currentUser.name,
+        date: Date.now(),
+      };
+      state.sales.push(sale);
+      await saveKey('products', state.products);
+      await saveKey('sales', state.sales);
+      flash('Venta registrada ✓');
+    });
   }
 
   init();
