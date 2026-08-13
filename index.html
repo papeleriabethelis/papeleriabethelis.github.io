@@ -101,6 +101,8 @@
     button.btn-theme:hover { background-color: var(--border); }
     button.btn-warning { background-color: #f59e0b; color: white; }
     button.btn-warning:hover { background-color: #d97706; }
+    button.btn-highlight { background-color: var(--highlight); color: white; }
+    button.btn-highlight:hover { filter: brightness(0.9); }
 
     .login-container {
       max-width: 400px; margin: 80px auto; background: var(--card-bg);
@@ -151,6 +153,16 @@
       margin-bottom: 15px;
       margin-top: 10px;
       border-left: 4px solid var(--primary);
+    }
+    
+    /* BARRA DE ESCANEO TRABAJADOR */
+    .scan-bar {
+      border: 2px solid var(--primary);
+      background-color: #f8fafc;
+      font-weight: bold;
+    }
+    body.dark-mode .scan-bar {
+      background-color: #0f172a;
     }
 
     .col-entradas { color: var(--success); font-weight: bold; }
@@ -222,11 +234,16 @@
       <label>Nombre del Producto</label>
       <input type="text" id="edit-prod-name">
     </div>
+
+    <!-- CAMPO DE CÓDIGO DE BARRAS EN EDICIÓN -->
+    <div class="form-group">
+      <label>Código de Barras</label>
+      <input type="text" id="edit-prod-barcode" placeholder="Escanea o escribe el código">
+    </div>
     
     <div style="display: flex; gap: 10px;">
       <div class="form-group" style="flex: 1;">
         <label>Costo Negocio ($)</label>
-        <!-- SE AGREGÓ oninput PARA CALCULAR EL 30% AUTOMÁTICAMENTE -->
         <input type="number" id="edit-prod-cost" min="0" step="0.01" oninput="autoCalculatePrice('edit')">
       </div>
       <div class="form-group" style="flex: 1;">
@@ -251,10 +268,14 @@
       <input type="number" id="edit-prod-stock" min="0">
     </div>
 
-    <!-- MERCANCÍA ACTUAL (AHORA EDITABLE MANUALMENTE) -->
+    <!-- MERCANCÍA ACTUAL (AHORA CON BOTÓN SUMAR) -->
     <div class="form-group" style="background: var(--bg); padding: 10px; border-radius: 6px; border-left: 3px solid var(--highlight);">
       <label style="color: var(--highlight); font-weight: bold;">Mercancía Actual (Editable)</label>
-      <input type="number" id="edit-prod-mercancia-actual" min="0">
+      <div style="display: flex; gap: 10px; margin-top: 5px;">
+        <input type="number" id="edit-prod-mercancia-actual" min="0" style="flex: 1;">
+        <button onclick="calcularMercanciaActual()" class="btn-highlight" style="flex: 1;">➕ Sumar E + E</button>
+      </div>
+      <small style="color: var(--highlight); display: block; margin-top: 5px;">* Sumar Entradas + Existencias</small>
     </div>
     
     <div style="display: flex; gap: 10px; margin-top: 20px;">
@@ -307,23 +328,21 @@
             </div>
             
             <!-- BUSCADOR ADMIN -->
-            <input type="text" id="admin-search" class="search-bar" placeholder="🔍 Buscar producto por nombre..." onkeyup="filterProducts('admin-search', 'admin-products-table')">
+            <input type="text" id="admin-search" class="search-bar" placeholder="🔍 Buscar producto por nombre o código..." onkeyup="filterProducts('admin-search', 'admin-products-table')">
 
             <div style="display: flex; gap: 10px; margin-top: 5px; flex-wrap: wrap; background: var(--table-header); padding: 10px; border-radius: 6px;">
-              <input type="text" id="new-prod-name" placeholder="Nombre del producto (Nuevo)" style="flex: 2;">
-              <input type="number" id="new-prod-stock" placeholder="Entradas" style="flex: 1;" min="0">
-              
-              <!-- SE AGREGÓ oninput PARA CALCULAR EL 30% AUTOMÁTICAMENTE -->
-              <input type="number" id="new-prod-cost" placeholder="Costo ($)" style="flex: 1;" min="0" step="0.01" oninput="autoCalculatePrice('new')">
-              
-              <input type="number" id="new-prod-price" placeholder="Precio Venta ($)" style="flex: 1;" min="0" step="0.01">
+              <input type="text" id="new-prod-name" placeholder="Nombre (Nuevo)" style="flex: 2; min-width: 150px;">
+              <input type="text" id="new-prod-barcode" placeholder="Código de barras" style="flex: 2; min-width: 150px;">
+              <input type="number" id="new-prod-stock" placeholder="Entradas" style="flex: 1; min-width: 80px;" min="0">
+              <input type="number" id="new-prod-cost" placeholder="Costo ($)" style="flex: 1; min-width: 80px;" min="0" step="0.01" oninput="autoCalculatePrice('new')">
+              <input type="number" id="new-prod-price" placeholder="Precio ($)" style="flex: 1; min-width: 80px;" min="0" step="0.01">
               <button class="btn-success" onclick="addProduct()">+ Agregar</button>
             </div>
             
             <table>
               <thead>
                 <tr>
-                  <th>Producto</th>
+                  <th>Producto / Código</th>
                   <th>Entradas</th>
                   <th>Salidas</th>
                   <th>Existencias</th>
@@ -410,14 +429,22 @@
         <div class="card">
           <h3>Reportar Nueva Venta</h3>
           <p style="font-size: 0.85em; color: var(--highlight); margin-top: 5px;">
-            Busca y agrega los productos a la lista. La existencia se restará automáticamente.
+            Escanea el código de barras o busca manualmente para agregar productos a la lista.
           </p>
           
-          <!-- BUSCADOR EXCLUSIVO PARA EL SELECT DE VENTAS -->
-          <input type="text" id="sale-search" class="search-bar" placeholder="🔍 Buscar producto a vender..." onkeyup="filterSaleSelect()" style="margin-top: 15px; margin-bottom: 5px;">
+          <!-- LECTOR DE CÓDIGO DE BARRAS TRABAJADOR -->
+          <div style="margin-top: 15px;">
+            <input type="text" id="scan-worker-barcode" class="scan-bar" placeholder="📷 Pasa el lector por el código de barras..." onkeypress="handleWorkerScan(event)" style="width: 100%; padding: 12px; font-size: 1.1em; border-radius: 6px; margin-bottom: 15px;">
+          </div>
+
+          <!-- BUSCADOR MANUAL PARA EL SELECT DE VENTAS -->
+          <div style="display: flex; align-items: center; gap: 10px;">
+             <span style="font-size: 0.9em; font-weight: bold;">O búsqueda manual:</span>
+             <input type="text" id="sale-search" class="search-bar" placeholder="🔍 Escribe nombre..." onkeyup="filterSaleSelect()" style="flex: 1; margin: 0;">
+          </div>
           
-          <!-- SELECCIONAR PRODUCTOS -->
-          <div style="display: flex; gap: 10px; margin-top: 5px; flex-wrap: wrap;">
+          <!-- SELECCIONAR PRODUCTOS MANUALMENTE -->
+          <div style="display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;">
             <select id="sale-product" style="flex: 2;"></select>
             <input type="number" id="sale-qty" min="1" value="1" style="flex: 1; max-width: 80px;" placeholder="Cant.">
             <button onclick="addToCart()">+ Agregar</button>
@@ -712,6 +739,8 @@
         saleCart = [];
         renderCart();
         renderWorker();
+        // Enfocar la barra de escaner al entrar el trabajador
+        setTimeout(() => document.getElementById('scan-worker-barcode').focus(), 300);
       }
     }
 
@@ -730,9 +759,9 @@
       const trs = table.getElementsByTagName("tr");
       
       for (let i = 0; i < trs.length; i++) {
-        const td = trs[i].getElementsByTagName("td")[0];
-        if (td) {
-          const txtValue = td.textContent || td.innerText;
+        const tdNombre = trs[i].getElementsByTagName("td")[0];
+        if (tdNombre) {
+          const txtValue = tdNombre.textContent || tdNombre.innerText;
           if (txtValue.toLowerCase().indexOf(input) > -1) {
             trs[i].style.display = "";
           } else {
@@ -766,6 +795,44 @@
       }
     }
 
+    // --- EVENTO DE ESCANEO TRABAJADOR ---
+    function handleWorkerScan(event) {
+      // El lector envía un 'Enter' automáticamente al terminar de leer
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        const scanInput = document.getElementById('scan-worker-barcode');
+        const barcodeValue = scanInput.value.trim();
+        
+        if (!barcodeValue) return;
+
+        // Buscar producto que tenga este código exacto
+        const prod = products.find(p => p.barcode === barcodeValue);
+        
+        if (prod) {
+          // Revisar existencias y si ya está en el carrito
+          const existingInCart = saleCart.find(item => item.id === prod.id);
+          const currentQtyInCart = existingInCart ? existingInCart.qty : 0;
+          
+          if (prod.stock < (currentQtyInCart + 1)) {
+            alert(`⚠️ Existencias insuficientes. Solo quedan ${prod.stock} unidades de ${prod.name}.`);
+          } else {
+            if (existingInCart) {
+              existingInCart.qty += 1;
+            } else {
+              saleCart.push({ id: prod.id, name: prod.name, price: Number(prod.price), qty: 1 });
+            }
+            renderCart();
+          }
+        } else {
+          alert('❌ Producto no encontrado con ese código de barras.');
+        }
+
+        // Limpiar para el siguiente escaneo
+        scanInput.value = '';
+        scanInput.focus();
+      }
+    }
+
     // --- FUNCIONES DEL ADMINISTRADOR ---
     function renderAdmin() {
       const prodTable = document.getElementById('admin-products-table');
@@ -780,10 +847,13 @@
         const entradas = p.entradas !== undefined ? p.entradas : p.stock;
         const salidas = p.salidas || 0;
         const mercanciaActual = p.mercanciaActual !== undefined ? p.mercanciaActual : 0;
+        
+        // Mostrar código de barra si existe
+        const displayBarcode = p.barcode ? `<br><small style="color:var(--highlight);">Cod: ${p.barcode}</small>` : '';
 
         prodTable.innerHTML += `
           <tr>
-            <td><strong>${p.name}</strong></td>
+            <td><strong>${p.name}</strong>${displayBarcode}</td>
             <td class="col-entradas">${entradas}</td>
             <td class="col-salidas">${salidas}</td>
             <td class="stock-highlight" style="color: var(--primary);">${p.stock}</td>
@@ -839,6 +909,7 @@
 
     async function addProduct() {
       const name = document.getElementById('new-prod-name').value.trim();
+      const barcode = document.getElementById('new-prod-barcode').value.trim();
       const entradaInicial = parseInt(document.getElementById('new-prod-stock').value) || 0;
       const cost = parseFloat(document.getElementById('new-prod-cost').value) || 0;
       const price = parseFloat(document.getElementById('new-prod-price').value) || 0;
@@ -846,7 +917,8 @@
       if (!name) return alert('Por favor ingresa un nombre para el producto');
 
       await db.collection("products").add({ 
-        name: name, 
+        name: name,
+        barcode: barcode,
         entradas: entradaInicial,
         salidas: 0,
         stock: entradaInicial, 
@@ -856,6 +928,7 @@
       });
       
       document.getElementById('new-prod-name').value = '';
+      document.getElementById('new-prod-barcode').value = '';
       document.getElementById('new-prod-stock').value = '';
       document.getElementById('new-prod-cost').value = '';
       document.getElementById('new-prod-price').value = '';
@@ -872,6 +945,7 @@
 
       document.getElementById('edit-prod-id').value = prod.id;
       document.getElementById('edit-prod-name').value = prod.name;
+      document.getElementById('edit-prod-barcode').value = prod.barcode || '';
       document.getElementById('edit-prod-price').value = prod.price;
       document.getElementById('edit-prod-cost').value = prod.costo || 0; 
       
@@ -892,6 +966,14 @@
       document.getElementById('edit-modal').classList.add('hidden');
     }
 
+    // --- NUEVA FUNCIÓN PARA SUMAR ENTRADAS + EXISTENCIAS ---
+    function calcularMercanciaActual() {
+      const entradas = parseInt(document.getElementById('edit-prod-entradas').value) || 0;
+      const existencias = parseInt(document.getElementById('edit-prod-stock').value) || 0;
+      const total = entradas + existencias;
+      document.getElementById('edit-prod-mercancia-actual').value = total;
+    }
+
     async function saveEditProduct() {
       if (!currentUser || currentUser.role !== 'admin') {
         return alert('❌ ACCESO DENEGADO: Solo el administrador tiene permiso para modificar salidas y mercancía manualmente.');
@@ -899,6 +981,7 @@
 
       const id = document.getElementById('edit-prod-id').value;
       const name = document.getElementById('edit-prod-name').value.trim();
+      const barcode = document.getElementById('edit-prod-barcode').value.trim();
       const price = parseFloat(document.getElementById('edit-prod-price').value);
       const cost = parseFloat(document.getElementById('edit-prod-cost').value) || 0;
       
@@ -913,6 +996,7 @@
       try {
         await db.collection("products").doc(id).update({
           name: name,
+          barcode: barcode,
           price: price,
           costo: cost,
           entradas: entradas,
@@ -1002,6 +1086,10 @@
       filterSaleSelect(); 
       
       renderCart();
+      
+      // Devolver el foco al escaner tras agregar manual
+      const scanInput = document.getElementById('scan-worker-barcode');
+      if(scanInput && !scanInput.classList.contains('hidden')) scanInput.focus();
     }
 
     function removeFromCart(index) {
@@ -1061,14 +1149,10 @@
           const currentSalidas = prod.salidas || 0;
           const nuevasSalidas = currentSalidas + item.qty;
           const nuevoStock = prod.stock - item.qty; 
-          
-          const mercanciaBase = prod.mercanciaActual !== undefined ? prod.mercanciaActual : 0;
-          const nuevaMercancia = mercanciaBase - item.qty;
 
           await db.collection("products").doc(item.id).update({ 
             stock: nuevoStock,
-            salidas: nuevasSalidas,
-            mercanciaActual: nuevaMercancia
+            salidas: nuevasSalidas
           });
 
           const subtotalUSD = item.qty * item.price;
@@ -1089,6 +1173,9 @@
       alert('¡Venta registrada con éxito!');
       saleCart = [];
       renderCart();
+      
+      const scanInput = document.getElementById('scan-worker-barcode');
+      if(scanInput) scanInput.focus();
     }
 
     // --- FUNCIONES DE IMPRESIÓN ---
@@ -1122,7 +1209,7 @@
           <table>
             <thead>
               <tr>
-                <th>Producto</th>
+                <th>Producto / Código</th>
                 <th>Entradas</th>
                 <th>Salidas</th>
                 <th>Existencias</th>
@@ -1141,10 +1228,11 @@
         const entradas = p.entradas !== undefined ? p.entradas : p.stock;
         const salidas = p.salidas || 0;
         const mercanciaActual = p.mercanciaActual !== undefined ? p.mercanciaActual : 0;
+        const displayBarcode = p.barcode ? `<br><small>Cod: ${p.barcode}</small>` : '';
         
         html += `
           <tr>
-            <td>${p.name}</td>
+            <td>${p.name}${displayBarcode}</td>
             <td class="entradas">${entradas}</td>
             <td class="salidas">${salidas}</td>
             <td class="stock">${p.stock}</td>
