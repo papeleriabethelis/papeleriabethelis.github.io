@@ -10,6 +10,9 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="application-name" content="Inventario Betheli's">
   <link rel="apple-touch-icon" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
   
   <!-- SDK de Firebase (CDN compat v8) -->
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
@@ -172,20 +175,1668 @@
     body.dark-mode .logo-img {
       filter: drop-shadow(0px 0px 4px rgba(255,255,255,0.2));
     }
+
+    /* ================================================================
+       REDISEÑO PAPELERÍA — identidad cálida, clara y cercana
+       ================================================================ */
+    :root {
+      --bg: #f7f1e7;
+      --card-bg: #fffdf8;
+      --primary: #d94f45;
+      --primary-hover: #b83b35;
+      --danger: #c74645;
+      --danger-hover: #a93232;
+      --success: #5c9167;
+      --success-hover: #477552;
+      --text: #243746;
+      --muted: #6c7b83;
+      --border: #eadfce;
+      --table-header: #fff0c9;
+      --input-bg: #fffefa;
+      --badge-bg: #e7f2e5;
+      --badge-text: #42744f;
+      --bs-color: #397caf;
+      --highlight: #7b5e91;
+      --cost-color: #c77d32;
+      --yellow: #f4c85b;
+      --blue: #4b88b5;
+      --ink: #243746;
+      --shadow: 0 12px 30px rgba(64, 48, 30, .09);
+    }
+
+    body {
+      background:
+        linear-gradient(rgba(247,241,231,.92), rgba(247,241,231,.92)),
+        repeating-linear-gradient(0deg, transparent 0 30px, rgba(75,136,181,.08) 31px, transparent 32px),
+        repeating-linear-gradient(90deg, transparent 0 30px, rgba(75,136,181,.08) 31px, transparent 32px);
+      color: var(--text);
+      padding: 24px;
+      font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    body::before {
+      content: '✦  ✎  ●  ✦  ✎  ●';
+      position: fixed;
+      top: 8px;
+      left: 0;
+      right: 0;
+      overflow: hidden;
+      color: rgba(217,79,69,.16);
+      font-size: 16px;
+      letter-spacing: 28px;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    h1, h2, h3, h4, button, .badge, th {
+      font-family: 'Fredoka', 'DM Sans', sans-serif;
+    }
+
+    h1, h2, h3 { color: var(--ink); letter-spacing: -.02em; }
+    h3 { font-size: 1.18rem; }
+
+    header {
+      max-width: 1480px;
+      margin: 0 auto 18px;
+      padding: 16px 22px;
+      background: rgba(255,253,248,.95);
+      border: 2px solid #f0d58b;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      right: -55px;
+      top: -75px;
+      background: var(--yellow);
+      border-radius: 50%;
+      opacity: .55;
+    }
+
+    .brand-header, .user-info { position: relative; z-index: 1; }
+    .brand-header { gap: 12px; }
+    .brand-header h1 {
+      font-size: 1.42rem !important;
+      line-height: 1.05;
+      color: var(--primary);
+    }
+    .brand-header h1::after {
+      content: ' • inventario y ventas';
+      display: block;
+      color: var(--muted);
+      font: 500 .72rem 'DM Sans', sans-serif;
+      letter-spacing: .02em;
+      margin-top: 4px;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 50px;
+      height: 50px;
+      flex: 0 0 50px;
+      background: var(--primary);
+      color: #fff7db;
+      border-radius: 15px 8px 15px 8px;
+      border: 3px solid #fff;
+      box-shadow: 0 4px 0 #f0c55a;
+      font-size: 1.7rem;
+      transform: rotate(-4deg);
+    }
+    .brand-header .logo-img { height: 42px !important; max-width: 90px; object-fit: contain; }
+    .user-info { gap: 9px; }
+
+    button {
+      background: var(--primary);
+      border-radius: 11px;
+      padding: 10px 15px;
+      box-shadow: 0 3px 0 rgba(124,43,37,.15);
+      font-weight: 600;
+    }
+    button:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    button.btn-success { background: var(--success); }
+    button.btn-success:hover { background: var(--success-hover); }
+    button.btn-danger { background: var(--danger); }
+    button.btn-theme {
+      color: var(--ink);
+      background: #fff8e7;
+      border: 1px solid #efdca8;
+      box-shadow: none;
+    }
+    button.btn-warning { background: #d98d3e; }
+    button.btn-highlight { background: var(--highlight); }
+
+    .badge {
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: .78rem;
+      border: 1px solid #d5e6d1;
+    }
+    .badge.current {
+      background: #e5f1fb;
+      color: #346f9f;
+      border-color: #b9d6eb;
+    }
+
+    #loading {
+      max-width: 380px;
+      margin: 16vh auto;
+      padding: 34px 28px;
+      text-align: center;
+      background: var(--card-bg);
+      border: 2px solid #f0d58b;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      color: var(--primary);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+    }
+    #loading::before {
+      content: '✏️';
+      display: block;
+      font-size: 2.4rem;
+      margin-bottom: 12px;
+    }
+
+    .login-container {
+      max-width: 420px;
+      margin: 8vh auto;
+      padding: 36px 34px 28px;
+      background: var(--card-bg);
+      border: 2px solid #f0d58b;
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .login-container::before {
+      content: 'A B C   1 2 3';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 7px 16px;
+      background: var(--yellow);
+      color: #8b6820;
+      font: 600 .68rem 'DM Sans', sans-serif;
+      letter-spacing: .18em;
+      text-align: right;
+    }
+    .login-container > div:first-child { margin-top: 12px; }
+    .login-container h2 { color: var(--primary); font-size: 1.7rem; }
+
+    input, select {
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      background: var(--input-bg);
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    input:focus, select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(75,136,181,.13);
+    }
+    label { color: var(--ink); font-weight: 700; }
+
+    #app-section {
+      max-width: 1480px;
+      margin: 0 auto;
+    }
+    .store-strip {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 0 auto 18px;
+      color: #7a5a28;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    .store-strip span {
+      padding: 7px 12px;
+      background: rgba(255,253,248,.84);
+      border: 1px solid #eedeb9;
+      border-radius: 999px;
+    }
+
+    .card {
+      background: rgba(255,253,248,.96);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .card > h3 { color: var(--primary); }
+    .grid { gap: 18px; }
+    .grid-admin { align-items: start; }
+    .header-actions {
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #ecdcb8;
+    }
+    .search-bar {
+      margin-top: 16px;
+      border: 1.5px solid #cbddea;
+      border-left: 5px solid var(--blue);
+      background: #f8fbfd;
+    }
+    .scan-bar {
+      border: 2px dashed var(--primary);
+      background: #fff8e8;
+      color: var(--ink);
+    }
+    .scan-bar::placeholder { color: #9c7353; }
+
+    table {
+      margin-top: 16px;
+      border-collapse: separate;
+      border-spacing: 0;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+    }
+    th, td { padding: 13px 12px; border-bottom: 1px solid #eee5d7; }
+    th {
+      background: var(--table-header);
+      color: #795a2d;
+      font-size: .82rem;
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: #fffbf1; }
+    .stock-highlight { color: var(--primary); }
+    .col-entradas { color: var(--success); }
+    .col-salidas { color: var(--danger); }
+
+    .cart-total-box {
+      border-top: 2px solid #f0d58b;
+      padding-top: 14px;
+      color: var(--primary);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+    }
+    .cart-bs-total { color: var(--blue); font-size: 1rem; }
+    .modal-box {
+      border: 2px solid #f0d58b;
+      border-radius: 22px;
+      box-shadow: 0 20px 60px rgba(43,35,26,.22);
+    }
+
+    body.dark-mode {
+      --bg: #1d2931;
+      --card-bg: #263944;
+      --text: #f7f3e8;
+      --ink: #fff6dc;
+      --muted: #bdcbd0;
+      --border: #425762;
+      --table-header: #475b48;
+      --input-bg: #1d2b33;
+      --shadow: 0 12px 30px rgba(0,0,0,.2);
+    }
+    body.dark-mode {
+      background: linear-gradient(rgba(29,41,49,.95), rgba(29,41,49,.95)),
+        repeating-linear-gradient(0deg, transparent 0 30px, rgba(255,255,255,.03) 31px, transparent 32px),
+        repeating-linear-gradient(90deg, transparent 0 30px, rgba(255,255,255,.03) 31px, transparent 32px);
+    }
+    body.dark-mode header, body.dark-mode .card, body.dark-mode .login-container {
+      background: rgba(38,57,68,.97);
+      border-color: #806b3d;
+    }
+    body.dark-mode tbody tr:hover td { background: #304650; }
+    body.dark-mode .search-bar { background: #21333d; border-color: #526e7a; }
+    body.dark-mode .scan-bar { background: #3a3330; }
+
+    @media (max-width: 760px) {
+      body { padding: 12px; }
+      header { padding: 14px; border-radius: 18px; }
+      .brand-header h1 { font-size: 1.18rem !important; }
+      .user-info { width: 100%; justify-content: flex-start; }
+      .user-info button:last-child { margin-left: auto; }
+      .card { padding: 16px; border-radius: 17px; }
+      .grid[style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
+      .login-container { margin: 4vh auto; padding: 32px 22px 22px; }
+    }
+
+    /* Segunda capa visual: una papelería con mostrador y personalidad */
+    .paper-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      align-items: center;
+      min-height: 190px;
+      margin: 0 auto 22px;
+      padding: 30px 38px;
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+      color: #fffdf8;
+      background:
+        linear-gradient(122deg, rgba(217,79,69,.98) 0 63%, rgba(244,200,91,.98) 63%);
+      box-shadow: 0 18px 34px rgba(111,64,41,.16);
+    }
+    .paper-hero::before,
+    .paper-hero::after {
+      content: '';
+      position: absolute;
+      border: 2px solid rgba(255,255,255,.27);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .paper-hero::before { width: 260px; height: 260px; left: 42%; top: -165px; }
+    .paper-hero::after { width: 150px; height: 150px; left: 55%; bottom: -110px; }
+    .hero-copy { position: relative; z-index: 2; max-width: 650px; }
+    .hero-eyebrow, .section-kicker {
+      display: inline-block;
+      font: 700 .68rem 'DM Sans', sans-serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .hero-eyebrow {
+      padding: 6px 10px;
+      color: #fff5ca;
+      background: rgba(84,40,36,.28);
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 999px;
+    }
+    .paper-hero h2 {
+      margin: 12px 0 7px;
+      color: #fffdf8;
+      font-size: clamp(1.8rem, 3vw, 2.55rem);
+      line-height: 1.02;
+    }
+    .paper-hero p {
+      max-width: 560px;
+      margin: 0;
+      color: rgba(255,253,248,.9);
+      font-size: .98rem;
+      line-height: 1.5;
+    }
+    .hero-stationery {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 140px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-pencil {
+      position: absolute;
+      right: 12px;
+      top: 0;
+      color: #274963;
+      font: 700 7.8rem Georgia, serif;
+      line-height: 1;
+      transform: rotate(33deg);
+      text-shadow: 4px 5px 0 rgba(255,255,255,.3);
+    }
+    .hero-paper {
+      display: grid;
+      place-items: center;
+      width: 112px;
+      height: 126px;
+      padding-top: 10px;
+      color: #d94f45;
+      background: #fffdf8;
+      border-radius: 6px 10px 8px 5px;
+      box-shadow: 8px 9px 0 rgba(39,73,99,.2);
+      font: 700 1.7rem 'Fredoka', sans-serif;
+      line-height: 1.1;
+      transform: rotate(-8deg);
+    }
+    .hero-paper::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 12px;
+      background: #4b88b5;
+      border-radius: 6px 10px 0 0;
+    }
+    .hero-paper small { color: #4b88b5; font-size: 1rem; }
+    .hero-star {
+      position: absolute;
+      left: 21px;
+      bottom: 2px;
+      color: #fffdf8;
+      font-size: 2.8rem;
+      transform: rotate(14deg);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 0 0 16px;
+      padding: 20px 24px;
+      background: #274963;
+      border-radius: 20px;
+      color: #fffdf8;
+      box-shadow: 0 12px 24px rgba(39,73,99,.13);
+      position: relative;
+      overflow: hidden;
+    }
+    .section-heading::after {
+      content: '✦  ✦  ✦';
+      position: absolute;
+      right: 92px;
+      bottom: -5px;
+      color: rgba(244,200,91,.4);
+      font-size: 2.1rem;
+      letter-spacing: 12px;
+    }
+    .section-heading h2 {
+      margin: 4px 0 3px;
+      color: #fffdf8;
+      font-size: 1.55rem;
+    }
+    .section-heading p {
+      margin: 0;
+      color: rgba(255,253,248,.74);
+      font-size: .84rem;
+    }
+    .section-kicker { color: #f4c85b; }
+    .section-icon {
+      display: grid;
+      place-items: center;
+      width: 62px;
+      height: 62px;
+      flex: 0 0 62px;
+      border-radius: 19px 9px 19px 9px;
+      background: #f4c85b;
+      color: #274963;
+      font-size: 2rem;
+      transform: rotate(5deg);
+      box-shadow: 5px 5px 0 rgba(255,255,255,.12);
+      position: relative;
+      z-index: 1;
+    }
+    header::after {
+      content: '●  TIENDA ABIERTA';
+      position: absolute;
+      right: 24px;
+      bottom: 11px;
+      padding: 5px 9px;
+      color: #477552;
+      background: #e7f2e5;
+      border: 1px solid #c9dfc7;
+      border-radius: 999px;
+      font: 700 .6rem 'DM Sans', sans-serif;
+      letter-spacing: .08em;
+      z-index: 1;
+    }
+    .store-strip {
+      position: relative;
+      padding-bottom: 5px;
+    }
+    .store-strip::before {
+      content: 'SECCIONES FAVORITAS';
+      position: absolute;
+      left: 3px;
+      top: -13px;
+      color: #9c7b42;
+      font: 700 .58rem 'DM Sans', sans-serif;
+      letter-spacing: .16em;
+    }
+    .store-strip span {
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .store-strip span:hover {
+      transform: translateY(-3px) rotate(-1deg);
+      box-shadow: 0 5px 12px rgba(100,72,35,.1);
+    }
+    .card {
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(64,48,30,.13);
+    }
+    .section-heading:hover .section-icon {
+      transform: rotate(-4deg) scale(1.06);
+    }
+    .section-icon { transition: transform .2s ease; }
+    .header-actions button,
+    .card button {
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .header-actions button:hover,
+    .card button:hover {
+      box-shadow: 0 5px 0 rgba(124,43,37,.12);
+    }
+    #admin-panel .card:nth-of-type(2) table tbody tr:nth-child(odd) td,
+    #worker-panel table tbody tr:nth-child(odd) td {
+      background: rgba(247,241,231,.36);
+    }
+    #admin-panel .card:nth-of-type(2) table tbody tr:nth-child(odd):hover td,
+    #worker-panel table tbody tr:nth-child(odd):hover td {
+      background: #fffbf1;
+    }
+    .card > .header-actions h3::before {
+      content: '✦';
+      display: inline-block;
+      margin-right: 7px;
+      color: var(--yellow);
+      font-size: .9em;
+      transform: rotate(12deg);
+    }
+    #worker-panel .card > h3::before {
+      content: '✎';
+      display: inline-block;
+      margin-right: 8px;
+      color: var(--primary);
+      transform: rotate(-12deg);
+    }
+    .worker-heading { background: #5c9167; }
+    .worker-heading .section-kicker { color: #fff0ae; }
+
+    #admin-panel > .card:first-of-type {
+      border: 0;
+      background: #fff4cf;
+      box-shadow: 0 8px 18px rgba(116,87,35,.08);
+      position: relative;
+      overflow: hidden;
+    }
+    #admin-panel > .card:first-of-type::before {
+      content: 'BCV';
+      position: absolute;
+      right: 23px;
+      top: 12px;
+      color: rgba(199,125,50,.15);
+      font: 700 3rem 'Fredoka', sans-serif;
+      transform: rotate(-10deg);
+    }
+    #admin-panel > .card:first-of-type h3 { color: #8b6820; }
+    #admin-panel > .card:first-of-type button,
+    #admin-panel > .card:first-of-type input { position: relative; z-index: 1; }
+
+    #admin-panel .card,
+    #worker-panel .card { position: relative; }
+    #admin-panel .card::before,
+    #worker-panel .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 28px;
+      width: 52px;
+      height: 5px;
+      background: var(--yellow);
+      border-radius: 0 0 6px 6px;
+      opacity: .85;
+    }
+    #admin-panel .card:nth-of-type(2)::before { background: var(--primary); }
+    #worker-panel .card:nth-of-type(2)::before { background: var(--blue); }
+
+    #admin-panel .card > .header-actions h3,
+    #worker-panel .card > h3 { font-size: 1.3rem; }
+    #admin-panel .card > .header-actions h3::first-letter,
+    #worker-panel .card > h3::first-letter { color: var(--primary); }
+
+    #admin-panel div[style*="background: var(--table-header)"] {
+      background: #edf5ed !important;
+      border: 1px dashed #a9c7aa;
+      border-radius: 15px !important;
+      padding: 14px !important;
+    }
+    #admin-panel div[style*="background: var(--table-header)"] input {
+      background: #fffdf8;
+    }
+
+    #worker-panel .card:first-child {
+      background: linear-gradient(180deg, #fffdf8 0%, #f5fbf4 100%);
+    }
+    #worker-panel .card:nth-child(2) {
+      background: linear-gradient(180deg, #fffdf8 0%, #fff5dd 100%);
+    }
+    #worker-panel .card:nth-child(2) h3 { color: #b83b35; }
+    #worker-panel .card:nth-child(2) .form-group {
+      padding: 14px !important;
+      background: #fffdf8 !important;
+      border: 1px solid #efdfbe;
+      border-radius: 14px;
+    }
+    #worker-panel .card:nth-child(2) > div[style*="margin-top: 15px"] {
+      padding: 12px;
+      margin-top: 17px !important;
+      background: #fff0c9;
+      border-radius: 16px;
+    }
+    #worker-panel .card:nth-child(2) select,
+    #worker-panel .card:nth-child(2) input { min-height: 44px; }
+
+    @media (max-width: 760px) {
+      .paper-hero {
+        grid-template-columns: 1fr;
+        padding: 25px 22px 18px;
+      }
+      .hero-stationery { height: 100px; margin-top: 3px; transform: scale(.78); transform-origin: center bottom; }
+      .section-heading { padding: 17px; }
+      .section-heading h2 { font-size: 1.25rem; }
+      .section-heading::after { right: 70px; }
+    }
+
+    /* Composición principal: de dashboard genérico a escritorio de tienda */
+    #app-section {
+      display: grid;
+      grid-template-columns: 232px minmax(0, 1fr);
+      column-gap: 24px;
+      align-items: start;
+      max-width: 1640px;
+    }
+    #app-section > header,
+    #app-section > .store-strip,
+    #app-section > .paper-hero,
+    #app-section > #admin-panel,
+    #app-section > #inventory-panel,
+    #app-section > #sales-panel,
+    #app-section > #team-panel,
+    #app-section > #worker-panel {
+      grid-column: 2;
+      min-width: 0;
+    }
+    #app-section > header {
+      margin: 0 0 17px;
+    }
+    #app-section > .store-strip {
+      justify-content: flex-start;
+      margin-left: 3px;
+    }
+    #app-section > .paper-hero {
+      margin-bottom: 22px;
+    }
+    .shop-sidebar {
+      grid-column: 1;
+      grid-row: 1 / span 6;
+      position: sticky;
+      top: 24px;
+      min-height: calc(100vh - 48px);
+      padding: 22px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      color: #fffdf8;
+      background:
+        linear-gradient(165deg, rgba(39,73,99,.98), rgba(31,57,76,.98)),
+        repeating-linear-gradient(0deg, transparent 0 28px, rgba(255,255,255,.05) 29px, transparent 30px);
+      border-radius: 25px;
+      box-shadow: 0 18px 36px rgba(39,73,99,.18);
+      overflow: hidden;
+      z-index: 3;
+    }
+    .shop-sidebar::before {
+      content: '✦';
+      position: absolute;
+      right: -24px;
+      top: 44px;
+      color: rgba(244,200,91,.18);
+      font-size: 9rem;
+      line-height: .7;
+      transform: rotate(14deg);
+    }
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      position: relative;
+      z-index: 1;
+    }
+    .sidebar-logo {
+      display: grid;
+      place-items: center;
+      width: 45px;
+      height: 45px;
+      flex: 0 0 45px;
+      color: #274963;
+      background: #f4c85b;
+      border-radius: 14px 7px 14px 7px;
+      font-size: 1.55rem;
+      font-weight: 700;
+      transform: rotate(-6deg);
+    }
+    .sidebar-brand strong {
+      display: block;
+      color: #fffdf8;
+      font: 600 1.25rem 'Fredoka', sans-serif;
+    }
+    .sidebar-brand small {
+      display: block;
+      margin-top: 2px;
+      color: rgba(255,253,248,.62);
+      font-size: .68rem;
+    }
+    .sidebar-rule {
+      height: 1px;
+      margin: 25px 5px 22px;
+      background: rgba(255,253,248,.16);
+    }
+    .sidebar-label {
+      margin: 0 9px 10px;
+      color: #f4c85b;
+      font: 700 .62rem 'DM Sans', sans-serif;
+      letter-spacing: .15em;
+    }
+    .shop-nav {
+      display: grid;
+      gap: 6px;
+      position: relative;
+      z-index: 1;
+    }
+    .shop-nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 45px;
+      padding: 0 12px;
+      color: rgba(255,253,248,.72);
+      border: 1px solid transparent;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: .87rem;
+      transition: .2s ease;
+    }
+    .shop-nav a span {
+      display: grid;
+      place-items: center;
+      width: 23px;
+      color: #f4c85b;
+      font-size: 1.18rem;
+    }
+    .shop-nav a:hover,
+    .shop-nav a.active {
+      color: #274963;
+      background: #fffdf8;
+      border-color: #fffdf8;
+      transform: translateX(3px);
+    }
+    .shop-nav a.active {
+      box-shadow: 4px 4px 0 rgba(244,200,91,.85);
+      font-weight: 700;
+    }
+    .shop-nav a.active span { color: #d94f45; }
+    .sidebar-note {
+      margin-top: auto;
+      padding: 15px 13px 16px;
+      background: #d94f45;
+      border-radius: 16px 8px 16px 8px;
+      box-shadow: 4px 4px 0 rgba(244,200,91,.75);
+      position: relative;
+      z-index: 1;
+    }
+    .note-icon {
+      display: block;
+      margin-bottom: 10px;
+      color: #fff0ae;
+      font-size: 1.65rem;
+      transform: rotate(-12deg);
+    }
+    .sidebar-note strong {
+      display: block;
+      color: #fffdf8;
+      font: 600 1rem 'Fredoka', sans-serif;
+    }
+    .sidebar-note small {
+      display: block;
+      margin-top: 7px;
+      color: rgba(255,253,248,.78);
+      font-size: .7rem;
+      line-height: 1.4;
+    }
+    .sidebar-bottom {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin: 25px 5px 0;
+      color: rgba(255,253,248,.55);
+      font-size: .61rem;
+    }
+    .sidebar-bottom small { margin-left: auto; }
+    .color-dot {
+      width: 9px;
+      height: 9px;
+      display: inline-block;
+      border-radius: 50%;
+    }
+    .color-dot.red { background: #d94f45; }
+    .color-dot.yellow { background: #f4c85b; }
+    .color-dot.blue { background: #4b88b5; }
+    .color-dot.green { background: #5c9167; }
+
+    .paper-hero {
+      min-height: 225px;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      padding: 38px 45px;
+      border-radius: 30px 12px 30px 12px;
+    }
+    .paper-hero h2 { font-size: clamp(2.05rem, 4vw, 3.3rem); max-width: 680px; }
+    .paper-hero p { max-width: 620px; font-size: 1rem; }
+    .hero-stationery { height: 160px; }
+    .hero-paper { width: 128px; height: 143px; }
+    .hero-pencil { right: 0; font-size: 8.8rem; }
+
+    .section-heading {
+      border-radius: 12px 25px 12px 25px;
+      padding: 22px 28px;
+    }
+    .card {
+      border-radius: 12px 21px 12px 21px;
+      border-width: 1.5px;
+    }
+    .card > .header-actions h3,
+    .card > h3 {
+      letter-spacing: -.03em;
+    }
+    #worker-panel .grid {
+      align-items: start;
+    }
+    #worker-panel .card:nth-child(2) {
+      border-top: 5px solid #d94f45;
+    }
+    #worker-panel .card:first-child {
+      border-top: 5px solid #5c9167;
+    }
+    #worker-panel.worker-inventory-view .grid > .card:nth-child(2),
+    #worker-panel.worker-sales-view .grid > .card:nth-child(1) {
+      display: none;
+    }
+    #worker-panel.worker-inventory-view .grid,
+    #worker-panel.worker-sales-view .grid {
+      grid-template-columns: 1fr !important;
+    }
+    #admin-panel .card:nth-of-type(2) {
+      border-top: 5px solid #4b88b5;
+    }
+    #admin-panel .card:nth-of-type(3) {
+      border-top: 5px solid #d94f45;
+    }
+
+    .admin-home-note {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-height: 145px;
+      margin-top: 4px;
+      padding: 25px 28px;
+      color: #274963;
+      background: #fff0c9;
+      border: 2px dashed #e8c46a;
+      border-radius: 14px 25px 14px 25px;
+      position: relative;
+      overflow: hidden;
+    }
+    .admin-home-note::before {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      right: 120px;
+      top: -130px;
+      border: 2px solid rgba(217,79,69,.16);
+      border-radius: 50%;
+    }
+    .admin-home-note-icon {
+      display: grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      flex: 0 0 54px;
+      color: #fffdf8;
+      background: #d94f45;
+      border-radius: 15px 8px 15px 8px;
+      font-size: 1.8rem;
+      transform: rotate(-6deg);
+    }
+    .admin-home-note strong {
+      display: block;
+      font: 600 1.3rem 'Fredoka', sans-serif;
+    }
+    .admin-home-note p {
+      margin: 5px 0 0;
+      color: #7a5a28;
+      font-size: .86rem;
+    }
+    .admin-home-note-sticker {
+      margin-left: auto;
+      padding: 12px 10px;
+      color: #fffdf8;
+      background: #5c9167;
+      border-radius: 5px 13px 5px 13px;
+      font: 700 .64rem/1.25 'DM Sans', sans-serif;
+      letter-spacing: .1em;
+      text-align: center;
+      transform: rotate(5deg);
+    }
+    .inventory-heading { background: #4b88b5; }
+    .inventory-heading .section-kicker { color: #e5f1fb; }
+    .sales-heading { background: #d98d3e; }
+    .sales-heading .section-kicker { color: #fff4c9; }
+    .inventory-card {
+      border-top: 5px solid #4b88b5;
+    }
+    .sales-history-card {
+      border-top: 5px solid #d98d3e;
+    }
+    .inventory-card .header-actions h3::before { color: #4b88b5; }
+    .sales-history-card .header-actions h3::before { color: #d98d3e; }
+    #inventory-panel .card,
+    #sales-panel .card {
+      margin-bottom: 0;
+    }
+
+    #team-panel {
+      min-width: 0;
+    }
+    .team-heading {
+      background: #7b5e91;
+    }
+    .team-heading .section-kicker { color: #f8e9ff; }
+    .team-layout {
+      display: grid;
+      grid-template-columns: minmax(220px, .72fr) minmax(0, 1.7fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .team-intro {
+      min-height: 250px;
+      padding: 25px 23px;
+      color: #fffdf8;
+      background: #d94f45;
+      border-radius: 22px 10px 22px 10px;
+      box-shadow: 7px 7px 0 #f4c85b;
+      position: relative;
+      overflow: hidden;
+    }
+    .team-intro::after {
+      content: '♙';
+      position: absolute;
+      right: -12px;
+      bottom: -20px;
+      color: rgba(255,255,255,.16);
+      font: 700 8rem 'Fredoka', sans-serif;
+      transform: rotate(-10deg);
+    }
+    .team-intro-icon {
+      display: block;
+      margin-bottom: 18px;
+      font-size: 2.2rem;
+    }
+    .team-intro h3 {
+      color: #fffdf8;
+      font-size: 1.35rem;
+      position: relative;
+      z-index: 1;
+    }
+    .team-intro p {
+      color: rgba(255,253,248,.85);
+      font-size: .86rem;
+      line-height: 1.55;
+      position: relative;
+      z-index: 1;
+    }
+    .team-tip {
+      margin-top: 20px;
+      padding: 10px;
+      color: #7a5a28;
+      background: #fff0c9;
+      border-radius: 10px;
+      font-size: .72rem;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+    .team-card {
+      margin-bottom: 0;
+      border-top: 5px solid #7b5e91;
+    }
+    .team-card .header-actions {
+      align-items: center;
+    }
+    .team-card .header-actions h3::before {
+      content: '♙';
+      color: #7b5e91;
+    }
+    .team-create {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      padding: 14px;
+      background: #f5eef9;
+      border: 1px dashed #c5a9d3;
+      border-radius: 14px;
+    }
+    .team-create input { flex: 1; }
+    .team-create button { white-space: nowrap; background: #7b5e91; }
+    .team-create button:hover { background: #654979; }
+    .worker-delete-btn:disabled {
+      opacity: .65;
+      cursor: wait;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .login-container {
+      max-width: 560px;
+      padding: 46px 72px 36px;
+      border-radius: 30px 12px 30px 12px;
+      background:
+        linear-gradient(90deg, rgba(255,253,248,.97), rgba(255,253,248,.97)),
+        repeating-linear-gradient(0deg, transparent 0 29px, rgba(75,136,181,.1) 30px, transparent 31px);
+    }
+    .login-container::after {
+      content: '✎\A\A A  B  C\A 1  2  3';
+      white-space: pre;
+      position: absolute;
+      right: -6px;
+      bottom: -15px;
+      color: rgba(75,136,181,.09);
+      font: 700 4.5rem/1.05 'Fredoka', sans-serif;
+      transform: rotate(-12deg);
+      pointer-events: none;
+    }
+    .login-container > * { position: relative; z-index: 1; }
+    .login-container .brand-mark { width: 64px; height: 64px; font-size: 2.2rem; }
+    .login-container h2 { font-size: 2rem; }
+
+    @media (max-width: 980px) {
+      #app-section {
+        display: block;
+      }
+      .shop-sidebar {
+        position: relative;
+        min-height: 0;
+        margin-bottom: 17px;
+        padding: 15px 16px;
+        border-radius: 18px;
+      }
+      .sidebar-rule, .sidebar-label, .sidebar-note, .sidebar-bottom { display: none; }
+      .shop-nav {
+        display: flex;
+        margin-top: 15px;
+        overflow-x: auto;
+      }
+      .shop-nav a { min-width: max-content; }
+      .shop-nav a.active { box-shadow: 3px 3px 0 rgba(244,200,91,.85); }
+      #app-section > header { margin-bottom: 17px; }
+      .team-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .paper-hero { padding: 28px 23px 17px; border-radius: 22px 10px 22px 10px; }
+      .paper-hero h2 { font-size: 2rem; }
+      .login-container { padding: 40px 22px 30px; }
+      header::after { right: 14px; bottom: 13px; }
+      .store-strip::before { left: 0; }
+      .team-create { flex-direction: column; }
+      .team-create button { width: 100%; }
+    }
+
+    /* MODO OSCURO COMPLETO: todos los componentes comparten la misma tinta */
+    body.dark-mode {
+      color-scheme: dark;
+      color: #edf3ef;
+      background-color: #17242b;
+    }
+    body.dark-mode header {
+      background: #243943;
+      border-color: #71623d;
+      box-shadow: 0 14px 30px rgba(0,0,0,.22);
+    }
+    body.dark-mode header::after {
+      color: #a9d7ad;
+      background: #234735;
+      border-color: #3c7350;
+    }
+    body.dark-mode .store-strip {
+      color: #e8d395;
+    }
+    body.dark-mode .store-strip span {
+      color: #f5d978;
+      background: #263b45;
+      border-color: #536a72;
+    }
+    body.dark-mode .store-strip::before {
+      color: #bdaa70;
+    }
+    body.dark-mode .paper-hero {
+      background: linear-gradient(122deg, #b63f3d 0 63%, #a57d2f 63%);
+      box-shadow: 0 18px 34px rgba(0,0,0,.24);
+    }
+    body.dark-mode .card,
+    body.dark-mode .modal-box {
+      color: #edf3ef;
+      background: #263b45;
+      border-color: #405660;
+      box-shadow: 0 14px 30px rgba(0,0,0,.2);
+    }
+    body.dark-mode .card:hover {
+      box-shadow: 0 18px 36px rgba(0,0,0,.3);
+    }
+    body.dark-mode .card p,
+    body.dark-mode .card small {
+      color: #b9c9ca !important;
+    }
+    body.dark-mode .header-actions {
+      border-bottom-color: #53656b;
+    }
+    body.dark-mode input,
+    body.dark-mode select,
+    body.dark-mode .login-container input,
+    body.dark-mode .login-container select {
+      color: #f3f6ee;
+      background: #1d2d35;
+      border-color: #526b74;
+    }
+    body.dark-mode input::placeholder {
+      color: #8da3a8;
+    }
+    body.dark-mode input:focus,
+    body.dark-mode select:focus {
+      border-color: #83b8d5;
+      box-shadow: 0 0 0 4px rgba(131,184,213,.15);
+    }
+    body.dark-mode label {
+      color: #f3e7ba;
+    }
+    body.dark-mode button.btn-theme {
+      color: #f2e6b7;
+      background: #304650;
+      border-color: #5a7076;
+    }
+    body.dark-mode button.btn-theme:hover {
+      background: #3a535e;
+    }
+    body.dark-mode .badge {
+      color: #d9eddc;
+      background: #2d4d3d;
+      border-color: #4c745a;
+    }
+    body.dark-mode .badge.current {
+      color: #c6e9fa;
+      background: #24465a;
+      border-color: #477995;
+    }
+    body.dark-mode table {
+      border-color: #405660;
+    }
+    body.dark-mode th {
+      color: #f3d77c;
+      background: #3c4d43;
+      border-color: #52656a;
+    }
+    body.dark-mode td {
+      color: #e4eeea;
+      border-bottom-color: #3a4d56;
+    }
+    body.dark-mode tbody tr:hover td {
+      background: #344f5a;
+    }
+    body.dark-mode #admin-panel .card:nth-of-type(2) table tbody tr:nth-child(odd) td,
+    body.dark-mode #worker-panel table tbody tr:nth-child(odd) td {
+      background: rgba(35,55,64,.72);
+    }
+    body.dark-mode #admin-panel .card:nth-of-type(2) table tbody tr:nth-child(odd):hover td,
+    body.dark-mode #worker-panel table tbody tr:nth-child(odd):hover td {
+      background: #344f5a;
+    }
+    body.dark-mode .search-bar {
+      color: #edf3ef;
+      background: #213740;
+      border-color: #526f7b;
+      border-left-color: #73a9c8;
+    }
+    body.dark-mode .scan-bar {
+      color: #fff4d0;
+      background: #3a3433;
+      border-color: #d2766d;
+    }
+    body.dark-mode .scan-bar::placeholder {
+      color: #c4a29a;
+    }
+    body.dark-mode #admin-panel > .card:first-of-type {
+      color: #f4edcf;
+      background: #3d392d;
+      border-color: #7a6840;
+    }
+    body.dark-mode #admin-panel > .card:first-of-type h3 {
+      color: #f4d77b;
+    }
+    body.dark-mode #admin-panel div[style*="background: var(--table-header)"] {
+      background: #30473d !important;
+      border-color: #5d8064;
+    }
+    body.dark-mode #admin-panel div[style*="background: var(--table-header)"] input {
+      background: #20323a;
+    }
+    body.dark-mode .admin-home-note {
+      color: #f3e5b4;
+      background: #3c392d;
+      border-color: #806d42;
+    }
+    body.dark-mode .admin-home-note p {
+      color: #d6c491;
+    }
+    body.dark-mode .team-create {
+      background: #2d3c45;
+      border-color: #685578;
+    }
+    body.dark-mode .team-intro {
+      box-shadow: 7px 7px 0 #9d8137;
+    }
+    body.dark-mode .login-container {
+      background:
+        linear-gradient(90deg, rgba(38,59,69,.98), rgba(38,59,69,.98)),
+        repeating-linear-gradient(0deg, transparent 0 29px, rgba(131,184,213,.08) 30px, transparent 31px);
+      border-color: #806b3d;
+    }
+    body.dark-mode .login-container h2 {
+      color: #f2d36d;
+    }
+    body.dark-mode .login-container::after {
+      color: rgba(131,184,213,.1);
+    }
+    body.dark-mode #loading {
+      color: #f2d36d;
+      background: #263b45;
+      border-color: #806b3d;
+    }
+    body.dark-mode .cart-total-box {
+      border-top-color: #806b3d;
+      color: #f2c6c1;
+    }
+    body.dark-mode .cart-bs-total {
+      color: #91c9e8;
+    }
+
+    /* LOGIN COMO CUADERNO ABIERTO */
+    .login-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto auto auto auto auto auto;
+      column-gap: 52px;
+      max-width: 900px;
+      min-height: 525px;
+      margin: 7vh auto;
+      padding: 44px 58px 38px;
+      border: 2px solid #dfbe6f;
+      border-radius: 18px 28px 22px 12px;
+      background:
+        repeating-linear-gradient(0deg, rgba(75,136,181,.08) 0 1px, transparent 1px 31px),
+        linear-gradient(90deg, #fff5dc 0 49.15%, #e3c98f 49.15% 49.65%, #f0dfbd 49.65% 50.35%, #fffdf8 50.35% 100%);
+      box-shadow: 15px 17px 0 rgba(39,73,99,.12), 0 20px 45px rgba(73,53,28,.16);
+      overflow: visible;
+    }
+    .login-container::before {
+      content: '';
+      position: absolute;
+      top: 23px;
+      bottom: 23px;
+      left: 50%;
+      width: 25px;
+      transform: translateX(-50%);
+      background:
+        repeating-linear-gradient(0deg, transparent 0 18px, rgba(111,83,44,.26) 18px 22px, transparent 22px 39px);
+      border-left: 1px solid rgba(111,83,44,.2);
+      border-right: 1px solid rgba(111,83,44,.2);
+      box-shadow: 0 0 14px rgba(93,64,27,.16);
+      z-index: 0;
+    }
+    .login-container::after {
+      content: 'BETHELI’S\A\A papelería creativa\A\A ✎  ✦  ☐\A\A ideas que toman forma';
+      white-space: pre;
+      position: absolute;
+      left: 35px;
+      top: 50%;
+      width: calc(50% - 52px);
+      color: #6d8190;
+      font: 600 1.05rem/1.65 'Fredoka', sans-serif;
+      letter-spacing: .03em;
+      text-align: center;
+      transform: translateY(-50%) rotate(-3deg);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .login-container > div:first-of-type {
+      grid-column: 2;
+      grid-row: 1;
+      margin-top: 0 !important;
+      margin-bottom: 8px !important;
+      z-index: 1;
+    }
+    .login-container > h2 {
+      grid-column: 2;
+      grid-row: 2;
+      align-self: end;
+      margin-bottom: 18px !important;
+      color: #d94f45;
+      font-size: 2rem;
+      text-align: center;
+      z-index: 1;
+    }
+    .login-container > .form-group {
+      grid-column: 2;
+      z-index: 1;
+    }
+    .login-container > button {
+      grid-column: 2;
+      z-index: 1;
+      align-self: end;
+    }
+    .login-container > .login-theme-toggle {
+      grid-column: 2;
+      z-index: 1;
+    }
+    .login-container > p {
+      grid-column: 2;
+      z-index: 1;
+      color: #78848b !important;
+    }
+    .login-container .brand-mark {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 8px !important;
+      border-radius: 18px 8px 18px 8px;
+      font-size: 2.25rem;
+      box-shadow: 0 5px 0 #e2b944;
+    }
+    .login-container .logo-img {
+      display: block;
+      width: 170px !important;
+      height: auto !important;
+      max-width: 100% !important;
+      max-height: 105px !important;
+      object-fit: contain;
+      margin: 0 auto !important;
+    }
+    .brand-header .logo-img {
+      width: 112px !important;
+      height: 58px !important;
+      max-width: 112px !important;
+      max-height: 58px !important;
+      object-fit: contain;
+    }
+    header::after {
+      content: none !important;
+      display: none !important;
+    }
+    .login-container input,
+    .login-container select {
+      background: rgba(255,255,255,.72);
+      border-color: #d8bd83;
+    }
+    .login-container > button:not(.btn-theme) {
+      min-height: 48px;
+      border-radius: 9px 15px 9px 15px;
+      font-size: 1rem !important;
+      box-shadow: 0 4px 0 #a83e38;
+    }
+    .login-container > .login-theme-toggle {
+      margin-top: 13px !important;
+    }
+    .login-container > .login-theme-toggle .btn-theme {
+      border-radius: 999px;
+    }
+
+    body.dark-mode .login-container {
+      border-color: #8b7444;
+      background:
+        repeating-linear-gradient(0deg, rgba(131,184,213,.07) 0 1px, transparent 1px 31px),
+        linear-gradient(90deg, #293d45 0 49.15%, #6e5d3d 49.15% 49.65%, #3b4d50 49.65% 50.35%, #304750 50.35% 100%);
+      box-shadow: 15px 17px 0 rgba(0,0,0,.2), 0 20px 45px rgba(0,0,0,.3);
+    }
+    body.dark-mode .login-container::before {
+      background: repeating-linear-gradient(0deg, transparent 0 18px, rgba(239,207,124,.3) 18px 22px, transparent 22px 39px);
+      border-color: rgba(239,207,124,.2);
+    }
+    body.dark-mode .login-container::after {
+      color: #9bb6bb;
+    }
+    body.dark-mode .login-container input,
+    body.dark-mode .login-container select {
+      background: rgba(22,39,47,.78);
+      border-color: #657e83;
+    }
+
+    @media (max-width: 760px) {
+      .login-container {
+        display: block;
+        max-width: 440px;
+        min-height: 0;
+        padding: 48px 24px 30px;
+        border-radius: 16px 22px 16px 10px;
+        background:
+          repeating-linear-gradient(0deg, rgba(75,136,181,.08) 0 1px, transparent 1px 31px),
+          #fffdf8;
+      }
+      .login-container::before {
+        top: 15px;
+        left: 22px;
+        right: 22px;
+        bottom: auto;
+        width: auto;
+        height: 11px;
+        transform: none;
+        background: #f4c85b;
+        border: none;
+        box-shadow: none;
+      }
+      .login-container::after {
+        left: auto;
+        right: 18px;
+        top: 13px;
+        width: auto;
+        color: #9b7940;
+        content: '✦ BETHELI’S';
+        font: 700 .66rem 'DM Sans', sans-serif;
+        letter-spacing: .12em;
+        transform: none;
+      }
+      .login-container > div:first-of-type,
+      .login-container > h2,
+      .login-container > .form-group,
+      .login-container > button,
+      .login-container > .login-theme-toggle,
+      .login-container > p {
+        grid-column: auto;
+        grid-row: auto;
+      }
+      body.dark-mode .login-container {
+        background:
+          repeating-linear-gradient(0deg, rgba(131,184,213,.07) 0 1px, transparent 1px 31px),
+          #263b45;
+      }
+      body.dark-mode .login-container::before { background: #9e813e; }
+      body.dark-mode .login-container::after { color: #e1c66f; }
+    }
+
+    /* Ajuste final del cuaderno: formulario centrado y página izquierda ilustrada */
+    .login-container {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 74px;
+      padding-left: 64px;
+      padding-right: 64px;
+      align-items: center;
+    }
+    .login-container > div:first-of-type {
+      grid-column: auto;
+      grid-row: auto;
+      position: static;
+      width: auto;
+      margin: 0 !important;
+    }
+    .login-container > .notebook-doodle-page {
+      position: absolute;
+      top: 34px;
+      bottom: 34px;
+      left: 35px;
+      width: calc(50% - 54px);
+      display: block;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .login-container > .login-brand {
+      grid-column: 2;
+      grid-row: 1;
+      width: min(100%, 340px);
+      justify-self: center;
+      align-self: end;
+      position: relative;
+      z-index: 2;
+    }
+    .login-container > h2,
+    .login-container > .form-group,
+    .login-container > button,
+    .login-container > .login-theme-toggle,
+    .login-container > p {
+      width: min(100%, 340px);
+      justify-self: center;
+    }
+    .login-container > h2 { grid-column: 2; }
+    .login-container > .form-group { align-self: center; }
+    .login-container > button { align-self: start; }
+    .login-container > .login-theme-toggle { justify-self: center; }
+
+    .notebook-doodle-page {
+      color: #d94f45;
+      font-family: 'Comic Sans MS', 'Comic Neue', cursive;
+      transform: rotate(-1deg);
+    }
+    .notebook-doodle-page::before {
+      content: '✎   ♥   ✎';
+      position: absolute;
+      left: 12%;
+      bottom: 7%;
+      color: #4b88b5;
+      font-size: 1.15rem;
+      letter-spacing: .55rem;
+      transform: rotate(4deg);
+    }
+    .notebook-doodle-page::after {
+      content: '☁  ☁';
+      position: absolute;
+      right: 6%;
+      top: 26%;
+      color: #7d9db0;
+      font-size: 1.55rem;
+      letter-spacing: .35rem;
+      transform: rotate(5deg);
+    }
+    .notebook-doodle-page span {
+      position: absolute;
+      display: block;
+      font-family: 'Comic Sans MS', 'Comic Neue', cursive;
+      font-weight: 700;
+      line-height: 1;
+      user-select: none;
+    }
+    .doodle-sun {
+      top: 5%;
+      left: 12%;
+      color: #f0af32;
+      font-size: 4.2rem;
+      transform: rotate(-13deg);
+      text-shadow: 2px 2px 0 #e78b49;
+    }
+    .doodle-cloud {
+      color: #79a8b9;
+      font-size: 2.5rem;
+    }
+    .doodle-cloud.cloud-one { top: 10%; right: 9%; transform: rotate(8deg); }
+    .doodle-cloud.cloud-two { top: 20%; left: 22%; font-size: 1.7rem; transform: rotate(-8deg); }
+    .doodle-rainbow {
+      top: 36%;
+      left: 18%;
+      color: #d94f45;
+      font-size: 3.9rem;
+      letter-spacing: -.42rem;
+      transform: rotate(-5deg);
+      text-shadow: .28rem 0 0 #f0af32, .56rem 0 0 #5c9167, .84rem 0 0 #4b88b5;
+    }
+    .doodle-house {
+      left: 31%;
+      bottom: 17%;
+      color: #d94f45;
+      font-size: 7rem;
+      transform: rotate(-4deg) scaleX(1.1);
+      text-shadow: 3px 3px 0 #f0af32;
+    }
+    .doodle-flower {
+      color: #7b5e91;
+      font-size: 2.2rem;
+    }
+    .doodle-flower.flower-one { left: 14%; bottom: 16%; transform: rotate(-16deg); }
+    .doodle-flower.flower-two { right: 10%; bottom: 11%; color: #d94f45; transform: rotate(12deg) scale(.8); }
+    .doodle-caption {
+      left: 17%;
+      bottom: 3%;
+      color: #4b88b5;
+      font-size: .92rem;
+      line-height: 1.05 !important;
+      text-align: center;
+      transform: rotate(-4deg);
+    }
+    body.dark-mode .notebook-doodle-page::before { color: #8ec8e2; }
+    body.dark-mode .notebook-doodle-page::after { color: #9bbec6; }
+    body.dark-mode .doodle-sun { color: #f1c65d; text-shadow: 2px 2px 0 #b57a48; }
+    body.dark-mode .doodle-cloud { color: #9bc6d1; }
+    body.dark-mode .doodle-rainbow { color: #e67c76; }
+    body.dark-mode .doodle-house { color: #e67c76; text-shadow: 3px 3px 0 #d4b052; }
+    body.dark-mode .doodle-flower { color: #c5a6d9; }
+    body.dark-mode .doodle-caption { color: #9dd0e6; }
+
+    @media (max-width: 760px) {
+      .login-container {
+        padding: 148px 24px 30px;
+      }
+      .login-container > .notebook-doodle-page {
+        top: 39px;
+        left: 24px;
+        right: 24px;
+        bottom: auto;
+        width: auto;
+        height: 90px;
+      }
+      .notebook-doodle-page::before { bottom: -2px; left: 8%; }
+      .notebook-doodle-page::after { top: 6px; right: 6%; }
+      .doodle-sun { top: -12px; left: 6%; font-size: 3rem; }
+      .doodle-cloud.cloud-one { top: 1px; right: 20%; font-size: 1.8rem; }
+      .doodle-cloud.cloud-two { top: 30px; left: 35%; font-size: 1.25rem; }
+      .doodle-rainbow { top: 35px; left: 43%; font-size: 2.5rem; }
+      .doodle-house { left: 17%; bottom: -6px; font-size: 4.2rem; }
+      .doodle-flower.flower-one { left: 5%; bottom: 2px; font-size: 1.4rem; }
+      .doodle-flower.flower-two { right: 3%; bottom: -2px; font-size: 1.5rem; }
+      .doodle-caption { left: 64%; bottom: 2px; font-size: .7rem; }
+      body.dark-mode .login-container { padding-top: 148px; }
+    }
   </style>
 </head>
 <body>
 
   <!-- INDICADOR DE CARGA -->
-  <div id="loading">Conectando con la base de datos y la Tasa BCV...</div>
+  <div id="loading">Preparando tu papelería...</div>
 
   <!-- PANTALLA DE ACCESO -->
   <div id="login-section" class="login-container hidden">
-    <!-- LOGO EN EL LOGIN -->
-    <div style="text-align: center; margin-bottom: 20px;">
-      <img src="huracan.png" alt="Logo Betheli's" class="logo-img" style="max-height: 90px; width: auto; margin: 0 auto;">
+    <div class="notebook-doodle-page" aria-hidden="true">
+      <span class="doodle-sun">☼</span>
+      <span class="doodle-cloud cloud-one">☁</span>
+      <span class="doodle-cloud cloud-two">☁</span>
+      <span class="doodle-rainbow">◡◡◡</span>
+      <span class="doodle-house">⌂</span>
+      <span class="doodle-flower flower-one">✿</span>
+      <span class="doodle-flower flower-two">✿</span>
+      <span class="doodle-caption">mi espacio<br>para crear</span>
     </div>
-    <h2 style="margin-bottom: 20px; text-align: center;">Acceso al Sistema</h2>
+    <!-- LOGO EN EL LOGIN -->
+    <div class="login-brand" style="text-align: center; margin-bottom: 20px;">
+      <div class="brand-mark" style="margin: 0 auto 10px;">✦</div>
+      <img src="huracan.png" alt="Logo Betheli's" class="logo-img" onerror="this.style.display='none'" style="max-height: 90px; width: auto; margin: 0 auto;">
+    </div>
+    <h2 style="margin-bottom: 20px; text-align: center;">Bienvenido a Betheli's</h2>
     
     <div class="form-group">
       <label for="login-user">Usuario:</label>
@@ -196,7 +1847,7 @@
       <input type="password" id="login-password" placeholder="Tu contraseña">
     </div>
     <button onclick="login()" style="width: 100%; margin-top: 10px; font-size: 1.1em; padding: 10px;">Entrar</button>
-    <div style="text-align: center; margin-top: 15px;">
+    <div class="login-theme-toggle" style="text-align: center; margin-top: 15px;">
       <button class="btn-theme" onclick="toggleTheme()" id="theme-btn-login">🌙 Modo Oscuro</button>
     </div>
     <p style="font-size: 0.8em; color: #6b7280; margin-top: 15px; text-align: center;">
@@ -206,8 +1857,17 @@
 
   <!-- PANTALLA DE CAMBIO DE CONTRASEÑA OBLIGATORIO -->
   <div id="change-password-section" class="login-container hidden">
-    <div style="text-align: center; margin-bottom: 20px;">
-      <img src="huracan.png" alt="Logo Betheli's" class="logo-img" style="max-height: 70px; width: auto; margin: 0 auto;">
+    <div class="notebook-doodle-page" aria-hidden="true">
+      <span class="doodle-sun">☼</span>
+      <span class="doodle-cloud cloud-one">☁</span>
+      <span class="doodle-rainbow">◡◡◡</span>
+      <span class="doodle-house">⌂</span>
+      <span class="doodle-flower flower-one">✿</span>
+      <span class="doodle-caption">un nuevo<br>comienzo</span>
+    </div>
+    <div class="login-brand" style="text-align: center; margin-bottom: 20px;">
+      <div class="brand-mark" style="margin: 0 auto 10px;">✦</div>
+      <img src="huracan.png" alt="Logo Betheli's" class="logo-img" onerror="this.style.display='none'" style="max-height: 70px; width: auto; margin: 0 auto;">
     </div>
     <h2 style="margin-bottom: 20px; text-align: center;">Cambio Requerido</h2>
     <p style="font-size: 0.9em; margin-bottom: 15px; text-align: center; color: var(--danger);">
@@ -286,11 +1946,41 @@
 
   <!-- PANTALLA PRINCIPAL DEL SISTEMA -->
   <div id="app-section" class="hidden">
+    <aside class="shop-sidebar" aria-label="Navegación de la papelería">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo">✦</div>
+        <div>
+          <strong>Betheli's</strong>
+          <small>Papelería creativa</small>
+        </div>
+      </div>
+      <div class="sidebar-rule"></div>
+      <span class="sidebar-label">MENÚ DE TIENDA</span>
+      <nav class="shop-nav">
+        <a class="active" href="#admin-panel" onclick="showAdminSection('home'); return false;"><span>⌂</span> Inicio</a>
+        <a href="#inventory-panel" onclick="showAdminSection('inventory'); return false;"><span>▦</span> Inventario</a>
+        <a href="#sales-panel" onclick="showAdminSection('sales'); return false;"><span>▣</span> Ventas</a>
+        <a href="#team-panel" onclick="showAdminSection('team'); return false;"><span>♙</span> Equipo</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="note-icon">✎</span>
+        <strong>Ideas que toman forma</strong>
+        <small>Todo lo que necesitas para crear, estudiar y trabajar.</small>
+      </div>
+      <div class="sidebar-bottom">
+        <span class="color-dot red"></span>
+        <span class="color-dot yellow"></span>
+        <span class="color-dot blue"></span>
+        <span class="color-dot green"></span>
+        <small>Hecho con cariño</small>
+      </div>
+    </aside>
     <header>
       <!-- LOGO Y TÍTULO EN LA CABECERA -->
       <div class="brand-header">
-        <img src="huracan.png" alt="Logo Betheli's" class="logo-img" style="height: 50px; width: auto;">
-        <h1 style="font-size: 1.5em;">Inventario Online</h1>
+        <div class="brand-mark">✦</div>
+        <img src="huracan.png" alt="Logo Betheli's" class="logo-img" onerror="this.style.display='none'" style="height: 50px; width: auto;">
+        <h1 style="font-size: 1.5em;">Papelería Betheli's</h1>
       </div>
       
       <div class="user-info">
@@ -302,12 +1992,40 @@
       </div>
     </header>
 
+    <div class="store-strip" aria-label="Categorías de la papelería">
+      <span>✏️ Útiles escolares</span>
+      <span>📒 Cuadernos</span>
+      <span>🎨 Arte y manualidades</span>
+      <span>🖨️ Copias e impresiones</span>
+    </div>
+
+    <section class="paper-hero" aria-label="Resumen de la papelería">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">MOSTRADOR DIGITAL · BETHELI'S</span>
+        <h2>Todo listo para seguir creando.</h2>
+        <p>Organiza tus productos, registra cada venta y mantén tu papelería al día desde un solo lugar.</p>
+      </div>
+      <div class="hero-stationery" aria-hidden="true">
+        <span class="hero-pencil">✎</span>
+        <span class="hero-paper">A B C<br><small>123</small></span>
+        <span class="hero-star">✦</span>
+      </div>
+    </section>
+
     <!-- PANEL DE ADMINISTRADOR -->
     <div id="admin-panel" class="hidden">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">VISTA DEL ENCARGADO</span>
+          <h2>Tu tienda, bajo control</h2>
+          <p>Revisa existencias, precios y ventas sin perder el ritmo del mostrador.</p>
+        </div>
+        <div class="section-icon">📦</div>
+      </div>
       
       <!-- CONFIGURACIÓN Y SINCRONIZACIÓN DE TASA DEL DÓLAR -->
       <div class="card" style="margin-bottom: 20px;">
-        <h3>💱 Tasa de Cambio BCV en Tiempo Real (Bs/$)</h3>
+        <h3>💱 Referencia del día (Bs/$)</h3>
         <p style="font-size: 0.85em; color: var(--highlight); margin-top: 4px;">
           La tasa se obtiene automáticamente en internet desde <strong>dolarvzla.com</strong>.
         </p>
@@ -318,94 +2036,146 @@
         </div>
       </div>
 
-      <div class="grid grid-admin">
+      <div class="admin-home-note">
+        <span class="admin-home-note-icon">✦</span>
         <div>
-          <!-- GESTIÓN DE PRODUCTOS -->
-          <div class="card">
-            <div class="header-actions">
-              <h3>Gestión de Mercancía</h3>
-              <button class="btn-theme" onclick="printInventory()">🖨️ Imprimir Inventario</button>
-            </div>
-            
-            <!-- BUSCADOR ADMIN -->
-            <input type="text" id="admin-search" class="search-bar" placeholder="🔍 Buscar producto por nombre o código..." onkeyup="filterProducts('admin-search', 'admin-products-table')">
-
-            <div style="display: flex; gap: 10px; margin-top: 5px; flex-wrap: wrap; background: var(--table-header); padding: 10px; border-radius: 6px;">
-              <input type="text" id="new-prod-name" placeholder="Nombre (Nuevo)" style="flex: 2; min-width: 150px;">
-              <input type="text" id="new-prod-barcode" placeholder="Código de barras" style="flex: 2; min-width: 150px;">
-              <input type="number" id="new-prod-stock" placeholder="Entradas" style="flex: 1; min-width: 80px;" min="0">
-              <input type="number" id="new-prod-cost" placeholder="Costo ($)" style="flex: 1; min-width: 80px;" min="0" step="0.01" oninput="autoCalculatePrice('new')">
-              <input type="number" id="new-prod-price" placeholder="Precio ($)" style="flex: 1; min-width: 80px;" min="0" step="0.01">
-              <button class="btn-success" onclick="addProduct()">+ Agregar</button>
-            </div>
-            
-            <table>
-              <thead>
-                <tr>
-                  <th>Producto / Código</th>
-                  <th>Entradas</th>
-                  <th>Salidas</th>
-                  <th>Existencias</th>
-                  <th>Mercancía Actual</th>
-                  <th>Costo ($ / Bs)</th>
-                  <th>Precio Venta ($ / Bs)</th>
-                  <th>Acciones</th>
-                </tr>
-              </thead>
-              <tbody id="admin-products-table"></tbody>
-            </table>
-          </div>
-
-          <!-- HISTORIAL DE VENTAS -->
-          <div class="card">
-            <div class="header-actions">
-              <h3>Historial de Ventas</h3>
-              <button class="btn-theme" onclick="printSales()">🖨️ Imprimir Ventas</button>
-            </div>
-            <table>
-              <thead>
-                <tr>
-                  <th>Fecha</th>
-                  <th>Producto</th>
-                  <th>Cantidad</th>
-                  <th>Método de Pago</th>
-                  <th>Total de la Compra</th>
-                </tr>
-              </thead>
-              <tbody id="admin-sales-table"></tbody>
-            </table>
-          </div>
+          <strong>Elige una sección para trabajar</strong>
+          <p>Usa el menú lateral para entrar al inventario, revisar las ventas o administrar el equipo.</p>
         </div>
+        <span class="admin-home-note-sticker">TODO<br>EN ORDEN</span>
+      </div>
+    </div>
 
+    <!-- SECCIÓN INDEPENDIENTE DE INVENTARIO -->
+    <div id="inventory-panel" class="hidden">
+      <div class="section-heading inventory-heading">
         <div>
-          <!-- GESTIÓN DE TRABAJADORES -->
-          <div class="card">
-            <h3>Trabajadores y Accesos</h3>
-            <div style="display: flex; gap: 10px; margin-top: 15px;">
-              <input type="text" id="new-worker-name" placeholder="Nombre del trabajador">
-              <button onclick="addWorker()">+ Crear</button>
-            </div>
-            <table>
-              <thead>
-                <tr>
-                  <th>Usuario</th>
-                  <th>Acción</th>
-                </tr>
-              </thead>
-              <tbody id="admin-workers-table"></tbody>
-            </table>
+          <span class="section-kicker">CONTROL DE MERCANCÍA</span>
+          <h2>Inventario y estantería</h2>
+          <p>Agrega, busca y actualiza todos los productos de la papelería.</p>
+        </div>
+        <div class="section-icon">▦</div>
+      </div>
+      <div class="card inventory-card">
+        <div class="header-actions">
+          <h3>Estantería de productos</h3>
+          <button class="btn-theme" onclick="printInventory()">🖨️ Imprimir Inventario</button>
+        </div>
+        
+        <!-- BUSCADOR ADMIN -->
+        <input type="text" id="admin-search" class="search-bar" placeholder="🔍 Buscar producto por nombre o código..." onkeyup="filterProducts('admin-search', 'admin-products-table')">
+
+        <div style="display: flex; gap: 10px; margin-top: 5px; flex-wrap: wrap; background: var(--table-header); padding: 10px; border-radius: 6px;">
+          <input type="text" id="new-prod-name" placeholder="Nombre (Nuevo)" style="flex: 2; min-width: 150px;">
+          <input type="text" id="new-prod-barcode" placeholder="Código de barras" style="flex: 2; min-width: 150px;">
+          <input type="number" id="new-prod-stock" placeholder="Entradas" style="flex: 1; min-width: 80px;" min="0">
+          <input type="number" id="new-prod-cost" placeholder="Costo ($)" style="flex: 1; min-width: 80px;" min="0" step="0.01" oninput="autoCalculatePrice('new')">
+          <input type="number" id="new-prod-price" placeholder="Precio ($)" style="flex: 1; min-width: 80px;" min="0" step="0.01">
+          <button class="btn-success" onclick="addProduct()">+ Agregar</button>
+        </div>
+        
+        <table>
+          <thead>
+            <tr>
+              <th>Producto / Código</th>
+              <th>Entradas</th>
+              <th>Salidas</th>
+              <th>Existencias</th>
+              <th>Mercancía Actual</th>
+              <th>Costo ($ / Bs)</th>
+              <th>Precio Venta ($ / Bs)</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="admin-products-table"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SECCIÓN INDEPENDIENTE DE VENTAS -->
+    <div id="sales-panel" class="hidden">
+      <div class="section-heading sales-heading">
+        <div>
+          <span class="section-kicker">MOVIMIENTO DE LA TIENDA</span>
+          <h2>Ventas y movimientos</h2>
+          <p>Consulta el cuaderno de ventas y revisa cada operación registrada.</p>
+        </div>
+        <div class="section-icon">▣</div>
+      </div>
+      <div class="card sales-history-card">
+        <div class="header-actions">
+          <h3>Cuaderno de ventas</h3>
+          <button class="btn-theme" onclick="printSales()">🖨️ Imprimir Ventas</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Producto</th>
+              <th>Cantidad</th>
+              <th>Método de Pago</th>
+              <th>Total de la Compra</th>
+            </tr>
+          </thead>
+          <tbody id="admin-sales-table"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SECCIÓN INDEPENDIENTE DE EQUIPO -->
+    <div id="team-panel" class="hidden">
+      <div class="section-heading team-heading">
+        <div>
+          <span class="section-kicker">ADMINISTRACIÓN DE ACCESOS</span>
+          <h2>El equipo de la tienda</h2>
+          <p>Gestiona quién puede entrar al mostrador sin mezclarlo con el inventario diario.</p>
+        </div>
+        <div class="section-icon">♙</div>
+      </div>
+      <div class="team-layout">
+        <div class="team-intro">
+          <span class="team-intro-icon">🤝</span>
+          <h3>Personas con acceso</h3>
+          <p>Crea usuarios para tu equipo. Cada trabajador podrá registrar ventas, mientras tú conservas el control del inventario y los permisos.</p>
+          <div class="team-tip">💡 Consejo: entrega a cada persona su propio acceso.</div>
+        </div>
+        <div class="card team-card">
+          <div class="header-actions">
+            <h3>Agregar al equipo</h3>
+            <span class="badge">Solo administrador</span>
           </div>
+          <div class="team-create">
+            <input type="text" id="new-worker-name" placeholder="Nombre del trabajador">
+            <button onclick="addWorker()">+ Crear usuario</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Usuario</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="admin-workers-table"></tbody>
+          </table>
         </div>
       </div>
     </div>
 
     <!-- PANEL DE TRABAJADOR -->
     <div id="worker-panel" class="hidden">
+      <div class="section-heading worker-heading">
+        <div>
+          <span class="section-kicker">VISTA DEL MOSTRADOR</span>
+          <h2>Lista para atender</h2>
+          <p>Busca un producto, agrégalo a la venta y deja que el inventario se actualice.</p>
+        </div>
+        <div class="section-icon">🛍️</div>
+      </div>
       <div class="grid" style="grid-template-columns: 1fr 1fr;">
         
         <!-- COLUMNA 1: LISTA DE PRODUCTOS DISPONIBLES -->
         <div class="card">
-          <h3>Inventario Disponible</h3>
+          <h3>Lo que hay en estantería</h3>
           <p style="font-size: 0.85em; color: var(--highlight); margin-top: 5px;">
             Lista de mercancía actual en la tienda.
           </p>
@@ -427,7 +2197,7 @@
 
         <!-- COLUMNA 2: CARRITO DE VENTAS -->
         <div class="card">
-          <h3>Reportar Nueva Venta</h3>
+          <h3>Armar una venta</h3>
           <p style="font-size: 0.85em; color: var(--highlight); margin-top: 5px;">
             Escanea el código de barras o busca manualmente para agregar productos a la lista.
           </p>
@@ -724,21 +2494,67 @@
       }
     }
 
+    // --- NAVEGACIÓN DEL NUEVO ESCRITORIO ---
+    function showAdminSection(section = 'home') {
+      const adminPanel = document.getElementById('admin-panel');
+      const inventoryPanel = document.getElementById('inventory-panel');
+      const salesPanel = document.getElementById('sales-panel');
+      const teamPanel = document.getElementById('team-panel');
+      const workerPanel = document.getElementById('worker-panel');
+      const navLinks = document.querySelectorAll('.shop-nav a');
+      const isAdmin = currentUser && currentUser.role === 'admin';
+
+      navLinks.forEach((link, index) => {
+        const shouldHideForWorker = !isAdmin && index === 3;
+        link.classList.toggle('hidden', shouldHideForWorker);
+        link.classList.toggle('active', (isAdmin && section === 'team' && index === 3) ||
+          (section === 'inventory' && index === 1) ||
+          (section === 'sales' && index === 2) ||
+          (section === 'home' && index === 0));
+      });
+
+      if (!isAdmin) {
+        adminPanel.classList.add('hidden');
+        inventoryPanel.classList.add('hidden');
+        salesPanel.classList.add('hidden');
+        teamPanel.classList.add('hidden');
+        workerPanel.classList.remove('hidden');
+        workerPanel.classList.toggle('worker-inventory-view', section === 'inventory');
+        workerPanel.classList.toggle('worker-sales-view', section === 'sales');
+        if (section === 'inventory' || section === 'sales') {
+          const cardIndex = section === 'inventory' ? 1 : 2;
+          setTimeout(() => workerPanel.querySelector(`.card:nth-child(${cardIndex})`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+        }
+        return;
+      }
+
+      workerPanel.classList.add('hidden');
+      workerPanel.classList.remove('worker-inventory-view', 'worker-sales-view');
+      const showingHome = section === 'home';
+      const showingInventory = section === 'inventory';
+      const showingSales = section === 'sales';
+      const showingTeam = section === 'team';
+      adminPanel.classList.toggle('hidden', !showingHome);
+      inventoryPanel.classList.toggle('hidden', !showingInventory);
+      salesPanel.classList.toggle('hidden', !showingSales);
+      teamPanel.classList.toggle('hidden', !showingTeam);
+
+      if (showingInventory) setTimeout(() => document.getElementById('admin-search')?.focus(), 80);
+    }
+
     function continueAppExecution() {
       document.getElementById('app-section').classList.remove('hidden');
       document.getElementById('current-user-name').textContent = currentUser.name;
       document.getElementById('current-user-role').textContent = currentUser.role === 'admin' ? 'Administrador' : 'Trabajador';
 
       if (currentUser.role === 'admin') {
-        document.getElementById('admin-panel').classList.remove('hidden');
-        document.getElementById('worker-panel').classList.add('hidden');
         renderAdmin();
+        showAdminSection('home');
       } else {
-        document.getElementById('worker-panel').classList.remove('hidden');
-        document.getElementById('admin-panel').classList.add('hidden');
         saleCart = [];
         renderCart();
         renderWorker();
+        showAdminSection('home');
         // Enfocar la barra de escaner al entrar el trabajador
         setTimeout(() => document.getElementById('scan-worker-barcode').focus(), 300);
       }
@@ -878,7 +2694,7 @@
         workerTable.innerHTML += `
           <tr>
             <td>${u.name}</td>
-            <td><button class="btn-danger" onclick="deleteWorker('${u.id}')">Quitar</button></td>
+            <td><button type="button" class="btn-danger worker-delete-btn" data-worker-id="${u.id}" onclick="deleteWorker(this.dataset.workerId, this)">Quitar</button></td>
           </tr>
         `;
       });
@@ -1024,9 +2840,42 @@
       document.getElementById('new-worker-name').value = '';
     }
 
-    async function deleteWorker(id) {
-      if (!confirm('¿Seguro que deseas eliminar a este trabajador?')) return;
-      await db.collection("users").doc(id).delete();
+    async function deleteWorker(id, buttonElement = null) {
+      if (!currentUser || currentUser.role !== 'admin') {
+        alert('Solo el administrador puede quitar trabajadores.');
+        return;
+      }
+
+      const worker = users.find(u => u.id === id && u.role === 'worker');
+      if (!worker) {
+        alert('No se encontró ese trabajador. Actualiza la lista e inténtalo de nuevo.');
+        return;
+      }
+
+      if (!window.confirm(`¿Seguro que deseas quitar a ${worker.name}? Esta acción no se puede deshacer.`)) return;
+
+      const originalText = buttonElement ? buttonElement.textContent : 'Quitar';
+      if (buttonElement) {
+        buttonElement.disabled = true;
+        buttonElement.textContent = 'Quitando...';
+      }
+
+      try {
+        await db.collection("users").doc(id).delete();
+        users = users.filter(u => u.id !== id);
+        renderAdmin();
+        alert(`✅ ${worker.name} fue quitado del equipo.`);
+      } catch (error) {
+        console.error('Error al quitar trabajador:', error);
+        if (buttonElement) {
+          buttonElement.disabled = false;
+          buttonElement.textContent = originalText;
+        }
+        const message = error && error.code === 'permission-denied'
+          ? 'Firebase rechazó la operación por permisos. Revisa las reglas de Firestore.'
+          : 'No se pudo quitar al trabajador. Revisa tu conexión e inténtalo de nuevo.';
+        alert(`⚠️ ${message}`);
+      }
     }
 
     // --- FUNCIONES DEL TRABAJADOR ---
