@@ -1452,6 +1452,163 @@
       color: #91c9e8;
     }
 
+    /* MODO OSCURO DEL TRABAJADOR
+       Estos estilos deben ir después del rediseño visual para evitar que
+       los fondos claros específicos del panel vuelvan a imponerse. */
+    body.dark-mode #worker-panel {
+      --worker-surface: #263b45;
+      --worker-surface-alt: #2d4650;
+      --worker-border: #4a626b;
+      color: #edf3ef;
+    }
+
+    body.dark-mode #worker-panel .worker-heading {
+      background: linear-gradient(135deg, #315f46 0%, #25483b 100%);
+      border: 1px solid #4d7b5a;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, .24);
+    }
+
+    body.dark-mode #worker-panel .worker-heading h2 {
+      color: #f4f7e9;
+    }
+
+    body.dark-mode #worker-panel .worker-heading p {
+      color: rgba(244, 247, 233, .78);
+    }
+
+    body.dark-mode #worker-panel .worker-heading .section-kicker {
+      color: #f3d77c;
+    }
+
+    body.dark-mode #worker-panel .worker-heading .section-icon {
+      color: #244139;
+      background: #f3d77c;
+      box-shadow: 5px 5px 0 rgba(0, 0, 0, .18);
+    }
+
+    body.dark-mode #worker-panel .card,
+    body.dark-mode #worker-panel .card:first-child,
+    body.dark-mode #worker-panel .card:nth-child(2) {
+      color: #edf3ef;
+      background: var(--worker-surface) !important;
+      border-color: var(--worker-border);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, .2);
+    }
+
+    body.dark-mode #worker-panel .card:nth-child(2) {
+      border-top-color: #d2766d;
+    }
+
+    body.dark-mode #worker-panel .card:first-child {
+      border-top-color: #6da879;
+    }
+
+    body.dark-mode #worker-panel .card h3 {
+      color: #edf3ef;
+    }
+
+    body.dark-mode #worker-panel .card:nth-child(2) h3 {
+      color: #f2c6c1;
+    }
+
+    body.dark-mode #worker-panel .card p {
+      color: #a9d5e7 !important;
+    }
+
+    body.dark-mode #worker-panel .card:nth-child(2) .form-group {
+      background: var(--worker-surface-alt) !important;
+      border-color: var(--worker-border);
+    }
+
+    body.dark-mode #worker-panel .card:nth-child(2) > div[style*="margin-top: 15px"] {
+      background: #35443b !important;
+      border: 1px solid #526a57;
+    }
+
+    body.dark-mode #worker-panel label,
+    body.dark-mode #worker-panel span {
+      color: #e6efea;
+    }
+
+    body.dark-mode #worker-panel input,
+    body.dark-mode #worker-panel select {
+      color: #f3f6ee;
+      background: #1d2d35;
+      border-color: #526b74;
+    }
+
+    body.dark-mode #worker-panel input::placeholder {
+      color: #8da3a8;
+    }
+
+    body.dark-mode #worker-panel input:focus,
+    body.dark-mode #worker-panel select:focus {
+      border-color: #83b8d5;
+      box-shadow: 0 0 0 4px rgba(131, 184, 213, .15);
+    }
+
+    body.dark-mode #worker-panel .search-bar {
+      background: #213740;
+      border-color: #526f7b;
+      border-left-color: #73a9c8;
+    }
+
+    body.dark-mode #worker-panel .scan-bar {
+      color: #fff4d0;
+      background: #3a3433;
+      border-color: #d2766d;
+    }
+
+    body.dark-mode #worker-panel .scan-bar::placeholder {
+      color: #c4a29a;
+    }
+
+    body.dark-mode #worker-panel table {
+      border-color: var(--worker-border);
+    }
+
+    body.dark-mode #worker-panel th {
+      color: #f3d77c;
+      background: #3c4d43;
+      border-color: #52656a;
+    }
+
+    body.dark-mode #worker-panel td {
+      color: #e4eeea;
+      border-bottom-color: #3a4d56;
+    }
+
+    body.dark-mode #worker-panel table tbody tr:nth-child(odd) td {
+      background: rgba(35, 55, 64, .72);
+    }
+
+    body.dark-mode #worker-panel table tbody tr:hover td,
+    body.dark-mode #worker-panel table tbody tr:nth-child(odd):hover td {
+      background: #344f5a;
+    }
+
+    body.dark-mode #worker-panel .cart-total-box {
+      border-top-color: #806b3d;
+      color: #f2c6c1;
+    }
+
+    body.dark-mode #worker-panel .cart-bs-total {
+      color: #91c9e8;
+    }
+
+    body.dark-mode #worker-panel .btn-success {
+      background: #4f9662;
+      color: #f5fff6;
+    }
+
+    body.dark-mode #worker-panel .btn-success:hover {
+      background: #3f7c50;
+    }
+
+    body.dark-mode #worker-panel td[colspan] {
+      color: #aebfc3 !important;
+    }
+
     /* LOGIN COMO CUADERNO ABIERTO */
     .login-container {
       display: grid;
